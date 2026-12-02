@@ -36,7 +36,14 @@ body.night #hint{color:#E9E4DA}
 #lightBtn{pointer-events:auto;margin-top:8px;min-height:40px;padding:6px 14px;border:1.5px solid #E9E4DA;border-radius:999px;background:rgba(43,43,51,.75);color:#fff;font:600 14px Inter,sans-serif}
 #lightBtn[hidden]{display:none}
 .hd{display:flex;flex-direction:column;align-items:flex-end}
-#load{position:fixed;inset:0;display:grid;place-items:center;font:700 28px Caveat,cursive;color:var(--soft);transition:opacity .5s}
+#load{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:#C9D6C4;transition:opacity .6s}
+#load .tiles{position:absolute;inset:-2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));grid-auto-rows:66px;gap:5px;padding:5px;background:#C9D6C4}
+#load .tiles i{border-radius:3px;background:#F5F3EC;box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}
+#load .mags{position:relative;display:flex;gap:4px}
+#load .mags b{display:block;font:700 56px/1 Fredoka,sans-serif;-webkit-text-stroke:0;text-shadow:0 0 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 7px 6px rgba(40,30,20,.3);animation:magpop 1.4s cubic-bezier(.3,1.6,.5,1) infinite}
+#load .mags b:nth-child(2){animation-delay:.1s;margin-left:16px}#load .mags b:nth-child(3){animation-delay:.2s}#load .mags b:nth-child(4){animation-delay:.3s}#load .mags b:nth-child(5){animation-delay:.4s}#load .mags b:nth-child(6){animation-delay:.5s}#load .mags b:nth-child(7){animation-delay:.6s}
+@keyframes magpop{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-22px) rotate(-8deg)}35%{transform:translateY(0) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){#load .mags b{animation:none}}
 #load.done{opacity:0;pointer-events:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -271,7 +278,8 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 </head>
 <body>
 <canvas id="c" aria-label="Tu nevera de A comer en 3D"></canvas>
-<div id="load">recortando papeles…</div>
+<div id="load" role="status" aria-label="Cargando"><div class="tiles" id="loadTiles" aria-hidden="true"></div><div class="mags" aria-hidden="true"><b style="color:#E8434F">a</b><b style="color:#F5B82E">c</b><b style="color:#2F6FD6">o</b><b style="color:#3FA35B">m</b><b style="color:#F27BA6">e</b><b style="color:#F2782E">r</b></div></div>
+<script>(function(){var C=['#F26B3A','#F5B82E','#5AA0DC','#2F7D5B','#D9473F','#F2A0B5'],h='',n=Math.ceil(innerWidth/69+1)*Math.ceil(innerHeight/69+1),s=7;for(var i=0;i<n;i++){s=(s*9301+49297)%233280;var r=s/233280;h+='<i'+(r<.2?' style="background:'+C[Math.floor(r*30)%6]+'"':'')+'></i>'}document.getElementById('loadTiles').innerHTML=h})()</script>
 <header>
   <div class="logo" role="img" aria-label="A comer"><span style="color:#FFFFFF;text-shadow:0 2px 0 #DCD6CC,0 4px 0 #C2BAAE,0 7px 7px rgba(40,30,20,.35);transform:rotate(-7deg)">a</span><span class="sp"></span><span style="color:#FFFFFF;text-shadow:0 2px 0 #DCD6CC,0 4px 0 #C2BAAE,0 7px 7px rgba(40,30,20,.35);transform:rotate(4deg)">c</span><span style="color:#FFFFFF;text-shadow:0 2px 0 #DCD6CC,0 4px 0 #C2BAAE,0 7px 7px rgba(40,30,20,.35);transform:rotate(-3deg)">o</span><span style="color:#FFFFFF;text-shadow:0 2px 0 #DCD6CC,0 4px 0 #C2BAAE,0 7px 7px rgba(40,30,20,.35);transform:rotate(5deg)">m</span><span style="color:#FFFFFF;text-shadow:0 2px 0 #DCD6CC,0 4px 0 #C2BAAE,0 7px 7px rgba(40,30,20,.35);transform:rotate(-4deg)">e</span><span style="color:#FFFFFF;text-shadow:0 2px 0 #DCD6CC,0 4px 0 #C2BAAE,0 7px 7px rgba(40,30,20,.35);transform:rotate(6deg)">r</span></div>
   <div class="hd"><span id="hint">toca el tirador o un cajón</span><button id="addBtn" class="hbtn" type="button" aria-haspopup="true">+ Añadir</button></div>

@@ -326,7 +326,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 <div id="load" role="status" aria-label="Cargando"><div class="tiles" id="loadTiles" aria-hidden="true"></div><div class="mags" aria-hidden="true"><b style="color:#E8434F">a</b><b style="color:#F5B82E">c</b><b style="color:#2F6FD6">o</b><b style="color:#3FA35B">m</b><b style="color:#F27BA6">e</b><b style="color:#F2782E">r</b></div></div>
 <script>(function(){var C=['#F26B3A','#F5B82E','#5AA0DC','#2F7D5B','#D9473F','#F2A0B5'],h='',n=Math.ceil(innerWidth/69+1)*Math.ceil(innerHeight/69+1),s=7;for(var i=0;i<n;i++){s=(s*9301+49297)%233280;var r=s/233280;h+='<i'+(r<.2?' style="background:'+C[Math.floor(r*30)%6]+'"':'')+'></i>'}document.getElementById('loadTiles').innerHTML=h})()</script>
 <header>
-  <div class="logo" role="img" aria-label="A comer"><span style="color:#FFFFFF;transform:rotate(-9deg);translate:0 2px">a</span><span class="sp"></span><span style="color:#FFFFFF;transform:rotate(6deg);translate:0 -3px">c</span><span style="color:#FFFFFF;transform:rotate(-5deg);translate:0 1px">o</span><span style="color:#FFFFFF;transform:rotate(8deg);translate:0 -2px">m</span><span style="color:#FFFFFF;transform:rotate(-7deg);translate:0 3px">e</span><span style="color:#FFFFFF;transform:rotate(10deg);translate:0 -1px">r</span></div>
+  <div class="logo" role="img" aria-label="A comer"><span style="color:#FFFFFF;transform:rotate(-3deg);translate:0 1px">a</span><span class="sp"></span><span style="color:#FFFFFF;transform:rotate(2deg);translate:0 -1px">c</span><span style="color:#FFFFFF;transform:rotate(-2deg);translate:0 0px">o</span><span style="color:#FFFFFF;transform:rotate(3deg);translate:0 -1px">m</span><span style="color:#FFFFFF;transform:rotate(-2deg);translate:0 1px">e</span><span style="color:#FFFFFF;transform:rotate(4deg);translate:0 0px">r</span></div>
   <div class="hd"><span id="hint">toca el tirador o un cajón</span><button id="addBtn" class="hbtn plus" type="button" aria-haspopup="true" aria-label="Añadir"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 4v14M4 11h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 </header>
 
@@ -720,7 +720,7 @@ function card(cut,h,shared){const w=h*cut.w/cut.h,geo=new THREE.PlaneGeometry(w,
   f.position.y=h/2;b.position.set(Math.min(.004,h*.035),h/2-Math.min(.005,h*.04),-.006);f.castShadow=true;f.receiveShadow=true;b.receiveShadow=true;f.customDepthMaterial=m.d;
   g.add(b,f);g.userData.front=f;return{g,m,w}}
 
-let FLOOR=null;const CABS=[],MUGS=[],LOWO=[],DOBJ=[],DRAWERS=[],DRWK=['cubiertos','utensilios','trapos','cubiertos2','madera','rollos','trapos2','bolsas','tuppers'];const mugHitM=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+let FLOOR=null,PLANT=null;const CABS=[],MUGS=[],LOWO=[],DOBJ=[],DRAWERS=[],DRWK=['cubiertos','utensilios','trapos','cubiertos2','madera','rollos','trapos2','bolsas','tuppers'];const mugHitM=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
 function mugTex(kind,col){const c=cv(512,128),g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,512,128);const ink='#2B2B33';
   if(kind==='dots'){g.fillStyle='#FFFFFF';for(let y=14;y<128;y+=28)for(let x=(y/28%2)*14+8;x<512;x+=28){g.beginPath();g.arc(x,y,6,0,7);g.fill()}}
   if(kind==='stripes'){g.fillStyle='#FFFFFF';for(let y=8;y<128;y+=26)g.fillRect(0,y,512,10)}
@@ -734,10 +734,11 @@ function buildPlant(){const g=new THREE.Group();g.position.set(1.5,1.8325,-.31);
   const pot=new THREE.Mesh(new THREE.CylinderGeometry(.05,.038,.075,20),toon('#C8693E'));pot.position.y=.0375;pot.castShadow=true;g.add(pot);
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.054,.054,.015,20),toon('#B5582F'));rim.position.y=.072;g.add(rim);
   const soil=new THREE.Mesh(new THREE.CircleGeometry(.047,18),toon('#5A3A2A'));soil.rotation.x=-Math.PI/2;soil.position.y=.079;g.add(soil);
-  const lg=[toon('#3FA35B'),toon('#2F7D4A'),toon('#5DBB6E')],leaf=(x,y,z,s,r)=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.016*s,8,6),lg[Math.floor(Math.random()*3)]);l.scale.set(1.4,.55,1);l.position.set(x,y,z);l.rotation.set(r,Math.random()*3,Math.random()-.5);l.castShadow=true;g.add(l)};
+  const lg=[toon('#3FA35B'),toon('#2F7D4A'),toon('#5DBB6E')],leaf=(x,y,z,s,r)=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.016*s,8,6),lg[Math.floor(Math.random()*3)]);l.scale.set(1.4,.55,1);l.position.set(x,y,z);l.rotation.set(r,Math.random()*3,Math.random()-.5);l.castShadow=true;g.add(l);g.userData.leaves.push({m:l,x,y,z})};g.userData.leaves=[];
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;leaf(Math.cos(a)*.035,.095+Math.random()*.03,Math.sin(a)*.035,1.3,.3)}
   [[-.03,.05,9],[.025,.07,12],[.045,.02,7],[-.045,.03,10]].forEach(([x0,z0,n])=>{for(let k=0;k<n;k++){const t=k/n;const y=.08-k*.032,z=z0+Math.min(.09,k*.03),x=x0+Math.sin(k*.9)*.012;leaf(x,y,z,1-t*.35,.9);if(k%2)leaf(x+.012,y-.012,z+.004,.8,1.1)}
-    const st=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0025,n*.032,5),lg[1]);st.position.set(x0,.08-n*.016,z0+.06);g.add(st)});return g}
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0025,n*.032,5),lg[1]);st.position.set(x0,.08-n*.016,z0+.06);g.add(st);g.userData.leaves.push({m:st,x:x0,y:.08-n*.016,z:z0+.06})});
+  const hb=new THREE.Mesh(new THREE.BoxGeometry(.16,.4,.2),mugHitM);hb.position.y=-.05;hb.userData={plant:1};g.add(hb);g.userData.hit=hb;g.userData.t=-1;PLANT=g;return g}
 function buildMugShelf(B,wood){buildPlant();const shelfMat=toon('#C9A27A');[1.5,1.82].forEach(y=>{B(1.05,.025,.18,shelfMat,1.12,y,-.33);B(.02,.05,.1,shelfMat,.62,y-.035,-.37);B(.02,.05,.1,shelfMat,1.62,y-.035,-.37)});
   const M=[['smile','#FFC233'],['dots','#2F6FD6'],['cat','#F2A7B8'],['stripes','#E8434F'],['heart','#FFFFFF'],['text','#3FA35B'],['flower','#9B6BE0'],['dots','#F2782E'],['smile','#7FC3EA']];
   const lathe=(pts,mat)=>{const g=new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),32,Math.PI*.5);const m=new THREE.Mesh(g,mat);m.castShadow=true;return m};
@@ -1108,7 +1109,7 @@ addEventListener('resize',resize);resize();
 /* ---------- interacción ---------- */
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
-const extraPick=()=>{const a=[clock.userData.hit,...DRAWERS.flatMap(d=>d.g.children.filter(m=>m.userData&&m.userData.drawer!==undefined)),FLOOR,...MUGS.map(m=>m.userData.hit),...(lowG.visible?LOWO.map(m=>m.userData.hit):[]),handle.children[3],sw.userData.hit,...CABS.flatMap(c=>[c.dm,c.kn]),sink.userData.hit,book.userData.hit,door.userData.slab,door.children[1]];door.children[1].userData={door:1};crisper.traverse(o=>{if(o.userData.crisper)a.push(o)});fzs.forEach(f=>f.g.traverse(o=>{if(o.userData.fz!==undefined)a.push(o)}));return a};
+const extraPick=()=>{const a=[clock.userData.hit,PLANT.userData.hit,...DRAWERS.flatMap(d=>d.g.children.filter(m=>m.userData&&m.userData.drawer!==undefined)),FLOOR,...MUGS.map(m=>m.userData.hit),...(lowG.visible?LOWO.map(m=>m.userData.hit):[]),handle.children[3],sw.userData.hit,...CABS.flatMap(c=>[c.dm,c.kn]),sink.userData.hit,book.userData.hit,door.userData.slab,door.children[1]];door.children[1].userData={door:1};crisper.traverse(o=>{if(o.userData.crisper)a.push(o)});fzs.forEach(f=>f.g.traverse(o=>{if(o.userData.fz!==undefined)a.push(o)}));return a};
 let EXTRA=[];
 function pickHit(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);return ray.intersectObjects([...EXTRA,...(lowG.visible?LOWO.map(o=>o.userData.hit):[]),...(S.drw>=0&&DRAWERS[S.drw]?[DRAWERS[S.drw].tray.userData.hit]:[]),...pickables],false).find(h=>vis(h.object))}
 function pick(x,y){const h=pickHit(x,y);return h&&h.object.userData}
@@ -1131,6 +1132,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   const d=pick(e.clientX,e.clientY);if(!d){if(S.clockZ)S.clockZ=0;return}
   if(S.clockZ&&!d.clock){S.clockZ=0;return}
   if(d.floor){closeAll();return}
+  if(d.plant){PLANT.userData.t=0;return}
   if(d.drawer!==undefined){S.drw===d.drawer?closeAll():openDrawer(d.drawer)}
   else if(d.clock){if(S.clockZ)S.clockZ=0;else{closeAll();S.clockZ=1}}
   else if(d.light){toggleLight()}
@@ -1440,6 +1442,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
     const hk=it.hop?(now-it.hop)/480:2;for(const c of it.copies){if(!c.visible)continue;let s=1;if(c.userData.born){const k=(now-c.userData.born)/420;s=k<1?Math.max(.01,back(k)):1;if(k>=1)c.userData.born=0}
       c.scale.setScalar(s);if(c.userData.tx!==undefined){c.position.x+=(c.userData.tx-c.position.x)*.18;c.position.z+=(c.userData.tz-c.position.z)*.18}c.position.y=c.userData.by+(hk<1?Math.sin(Math.PI*hk)*.03:0)}if(hk>=1)it.hop=0}
   if(now-(clock.userData.tl||0)>500){clock.userData.tl=now;const[h,m,sc]=bcnTime(),u=clock.userData;u.s.rotation.z=-sc/60*Math.PI*2;u.m.rotation.z=-(m+sc/60)/60*Math.PI*2;u.h.rotation.z=-((h%12)+m/60)/12*Math.PI*2}
+  if(PLANT&&PLANT.userData.t>=0){const u=PLANT.userData;u.t+=dt;const e=Math.exp(-u.t*2.2);u.leaves.forEach(o=>{const a=Math.max(.15,(.12-o.y)*4);o.m.position.x=o.x+Math.sin(u.t*7+o.y*30)*.018*a*e;o.m.position.z=o.z+Math.sin(u.t*5.3+o.y*20)*.008*a*e});if(u.t>3)u.t=-1}
   [...MUGS,...LOWO,...DOBJ].forEach(m=>{const u=m.userData;if(u.t===-1)return;if(u.t<0){u.t=Math.min(0,u.t+dt);if(u.t<0)return}u.t+=dt;const t=u.t,e=Math.exp(-t*4.2);m.rotation.z=u.base[1]+u.dir*.32*e*Math.sin(t*19);m.position.y=u.base[0]+Math.max(0,Math.sin(t*19))*.012*e;if(t>1.6){u.t=-1;m.rotation.z=u.base[1];m.position.y=u.base[0]}});
   DRAWERS.forEach(d=>{d.k=appr(d.k,d.to,dt,RM?.12:.45);d.g.position.z=d.z0+.33*ease(d.k)});
   CABS.forEach(c=>{c.k=appr(c.k,c.to,dt,RM?.12:.6);c.pv.rotation.y=c.hs*(c.n===0?1.57:1.8)*ease(c.k)});if(!CABS.some(c=>c.to||c.k>.02)){pantryG.visible=false;lowG.visible=false}

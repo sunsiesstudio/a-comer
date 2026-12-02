@@ -155,7 +155,13 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 #rc[hidden]{display:none}
 .rcard{position:relative;width:100%;max-width:440px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#FBF8F1;border-top:9px solid #E2602E;border-radius:6px 6px 14px 14px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:22px 20px 16px}
 .tape{position:absolute;top:-6px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-2deg);background:rgba(245,216,120,.85)}
-#rcDish{display:block;width:min(220px,60%);height:auto;margin:10px auto 0}
+#rX{position:sticky;top:-8px;float:right;margin:-14px -10px 0 0;width:44px;height:44px;border:0;border-radius:50%;background:rgba(43,43,51,.06);display:grid;place-items:center;z-index:2}
+.dishpick{position:relative;display:block;width:min(240px,66%);margin:12px auto 0;cursor:pointer}
+#rcDish{display:block;width:100%;height:auto;border-radius:10px}
+#rcDish.photo{aspect-ratio:4/3;object-fit:cover;box-shadow:0 4px 12px rgba(60,40,20,.2)}
+.dishpick span{position:absolute;right:6px;bottom:6px;padding:4px 10px;border-radius:99px;background:rgba(43,43,51,.75);color:#fff;font:600 12px Inter,sans-serif}
+.mini{min-height:36px;padding:4px 12px;border:1.5px solid rgba(43,43,51,.25);border-radius:999px;background:transparent;font:600 13px Inter,sans-serif;color:#5E554C}
+.rcbtns{justify-content:flex-start}
 #rcTitle{font:700 28px/1.08 Fredoka,sans-serif;color:#2F7D5B;text-wrap:balance;padding-right:8px}
 .ings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ing2{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border-radius:14px;background:#fff;box-shadow:0 1px 0 #E6DFD3,0 4px 10px rgba(60,40,20,.06);text-align:center}
@@ -250,16 +256,17 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 </section>
 <div id="rc" role="dialog" aria-modal="true" aria-labelledby="rcTitle" hidden>
   <article class="rcard">
+    <button type="button" id="rX" aria-label="Cerrar la receta"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="#2B2B33" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <h2 id="rcTitle"></h2>
     <div class="pills" id="rcPills"></div>
-    <img id="rcDish" alt="" width="220" height="190">
+    <label class="dishpick" title="Cambiar foto"><img id="rcDish" alt=""><span>Añadir foto</span><input type="file" id="rcFile" accept="image/*" hidden></label>
     <h4>Ingredientes</h4>
     <ul class="ings" id="rcIng"></ul>
     <p class="pantry" id="rcPan"></p>
     <h4>Paso a paso</h4>
     <ol class="steps" id="rcSteps"></ol>
     <div class="rcfoot"><span class="brand">a comer</span><span id="rcMag"></span></div>
-    <div class="row rcbtns"><button class="btn" type="button" id="rStick"></button><button class="link" type="button" id="rBack">Cerrar</button></div>
+    <div class="row rcbtns"><button class="mini" type="button" id="rStick"></button><button type="button" id="rBack" hidden>Cerrar</button></div>
   </article>
 </div>
 <div id="pp" role="dialog" aria-modal="true" aria-labelledby="ppTitle" hidden>
@@ -461,7 +468,7 @@ let RECIPES=[
   steps:['Pon el queso entre dos rebanadas.','Unta mantequilla por fuera.','Dóralo en la sartén por los dos lados.']}];
 ITEMS.forEach(it=>{it.expDate=plus(it.exp)});
 try{const s=JSON.parse(localStorage.getItem('acomer-nevera-v3')||localStorage.getItem('acomer-nevera-v2')||'null');if(s){ITEMS.forEach(it=>{const v=s.items&&s.items[it.id];if(v){if(Number.isFinite(v.q))it.qty=v.q;if(typeof v.e==='string')it.expDate=v.e}});if(Array.isArray(s.recipes)&&s.v===3)RECIPES=s.recipes}}catch(e){}
-const save=()=>{try{localStorage.setItem('acomer-nevera-v3',JSON.stringify({v:3,items:Object.fromEntries(ITEMS.map(i=>[i.id,{q:i.qty,e:i.expDate}])),recipes:RECIPES}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('acomer-nevera-v3',JSON.stringify({v:3,items:Object.fromEntries(ITEMS.map(i=>[i.id,{q:i.qty,e:i.expDate}])),recipes:RECIPES.map(({_img,...x})=>x)}))}catch(e){}};
 const needOf=(r,id)=>{const it=BYID[id],a=(r.amt||{})[id];if(!it||!a)return 1;const m=/^(\d+)\s+(\S+)/.exec(a);if(!m)return 1;const w=m[2].toLowerCase(),ok=[it.one,it.many].some(x=>x.split(' ')[0].toLowerCase()===w);return ok?+m[1]:1};
 const short=(r,id)=>{const it=BYID[id];if(!it)return 0;return Math.max(0,needOf(r,id)-it.qty)};
 const haveName=e=>{const n=String(e).toLowerCase();return ITEMS.some(it=>it.qty>0&&[it.title,it.one].some(x=>{const m=x.toLowerCase();return m===n||n.includes(m)||m.includes(n)}))};
@@ -508,8 +515,12 @@ const dishOf=r=>{if(r.dish&&DISH[r.dish])return r.dish;const n=(r.name||'').toLo
   const K=[[/tortilla|revuelto|frittata/,'tortilla'],[/crema|sopa|puré|pure|gazpacho|caldo/,'crema'],[/bizcocho|tarta|pastel|magdalena|cake|brownie/,'bizcocho'],[/compota|macedonia|fruta/,'compota'],[/merluza|pescado|salm[oó]n|bacalao|at[uú]n|dorada/,'merluza'],[/s[aá]ndwich|bocadillo|tostada|pan con/,'sandwich'],[/ensalada|bowl|poke/,'ensalada'],[/pizza|coca/,'pizza'],[/tortitas|pancake|crepe|creps/,'tortitas'],[/hamburguesa|burger/,'hamburguesa'],[/pasta|espagueti|macarr|lasa|fideo|noodle/,'pasta'],[/paella|pollo|arroz con/,'pollo'],[/arroz/,'frito'],[/huevo/,'turcos']];
   for(const[re,d]of K)if(re.test(n))return d;return null};
 const PAPERS=['#FFFDF6','#FCE9EE','#E7F1F8','#FFF4CC','#E9F4E7'];
+function photoCard(r,paper){const c=cv(300,340),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,300,340);const im=r._img,iw=im.naturalWidth,ih=im.naturalHeight,tw=272,th=196,sc=Math.max(tw/iw,th/ih);
+  g.save();g.beginPath();g.rect(14,14,tw,th);g.clip();g.drawImage(im,14+(tw-iw*sc)/2,14+(th-ih*sc)/2,iw*sc,ih*sc);g.restore();
+  g.fillStyle=C.ink;let sz=40;const w=r.name.split(' ');let lines=[r.name];g.font='700 40px Caveat, cursive';if(g.measureText(r.name).width>264&&w.length>1){const m=Math.ceil(w.length/2);lines=[w.slice(0,m).join(' '),w.slice(m).join(' ')]}
+  do{g.font=`700 ${sz}px Caveat, cursive`;sz--}while(Math.max(...lines.map(l=>g.measureText(l).width))>266&&sz>14);g.textAlign='center';g.textBaseline='middle';lines.forEach((l,i)=>g.fillText(l,150,262+(i-(lines.length-1)/2)*34));return c}
 function hashStr(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))%100000;return h}
-function recipeArt(r){const hsh=hashStr(r.id+r.name),paper=PAPERS[hsh%PAPERS.length];
+function recipeArt(r){const hsh=hashStr(r.id+r.name),paper=PAPERS[hsh%PAPERS.length];if(r._img)return photoCard(r,paper);
   return art(300,340,[[paper,g=>g.fillRect(0,0,300,340)],['#fff',g=>{g.save();g.translate(150,92);g.scale(.72,.72);g.translate(-150,-132);
       const dd=dishOf(r);if(dd)DISH[dd](g,r);else{g.fillStyle='#fff';g.beginPath();g.arc(150,132,92,0,7);g.fill();g.strokeStyle='#E5DED2';g.lineWidth=6;g.beginPath();g.arc(150,132,70,0,7);g.stroke();
         const cols=[C.red,C.green,C.orange,C.yellow,C.pink];for(let i=0;i<9;i++){g.fillStyle=cols[(hsh+i)%cols.length];g.beginPath();g.ellipse(110+((hsh*(i+3))%80),100+((hsh*(i+7))%64),14,10,i,0,7);g.fill()}}
@@ -879,13 +890,13 @@ function change(dq){const it=BYID[S.sel];if(!it)return;const before=Math.min(it.
 $('minus').onclick=()=>change(-1);$('plus').onclick=()=>change(1);
 $('exp').addEventListener('change',e=>{const it=BYID[S.sel];if(!it)return;it.expDate=e.target.value||'';layout(it);renderItem();save()});
 $('back').onclick=()=>showList();
-const DISHES={};const dishURL=r=>{const k=r.id+'|'+r.name;if(!DISHES[k]){const c=cv(300,264),g=c.getContext('2d');const keep=seed;seed=hashStr(r.id)+1;const dd=dishOf(r);if(dd)DISH[dd](g,r);else{plate(g);const cols=[C.red,C.green,C.orange,C.yellow,C.pink];for(let i=0;i<9;i++){g.fillStyle=cols[i%cols.length];g.beginPath();g.ellipse(110+rnd()*80,100+rnd()*64,14,10,i,0,7);g.fill()}}seed=keep;DISHES[k]=c.toDataURL()}return DISHES[k]};
+const DISHES={};const dishURL=r=>{if(r.photo)return r.photo;const k=r.id+'|'+r.name;if(!DISHES[k]){const c=cv(300,264),g=c.getContext('2d');const keep=seed;seed=hashStr(r.id)+1;const dd=dishOf(r);if(dd)DISH[dd](g,r);else{plate(g);const cols=[C.red,C.green,C.orange,C.yellow,C.pink];for(let i=0;i<9;i++){g.fillStyle=cols[i%cols.length];g.beginPath();g.ellipse(110+rnd()*80,100+rnd()*64,14,10,i,0,7);g.fill()}}seed=keep;DISHES[k]=c.toDataURL()}return DISHES[k]};
 const WHERE={bowl:'en el frutero',spice:'en el especiero',pantry:'en la despensa',fridge:'en la nevera',crisper:'en el cajón de la verdura',door:'en la puerta',fz0:'en el congelador',fz1:'en el congelador'};
 const ICONS={};const iconOf=id=>{const it=BYID[id];if(!it)return'';if(!ICONS[id])ICONS[id]=cutout(it.spiceCol?ART.spice(it.spiceCol,it.one):ART[it.art](),6).f.toDataURL();return ICONS[id]};
 const CHECK='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function showRecipe(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;S.rec=id;S.sel=null;updSlots();
   if(r.fridge&&recObjs.has(id)&&recObjs.get(id).parent===door){S.door=0;S.cr=0;fzs.forEach(f=>f.to=0)}
-  $('rcTitle').textContent=r.name;$('rcDish').src=dishURL(r);const m=missing(r);
+  $('rcTitle').textContent=r.name;$('rcDish').src=dishURL(r);$('rcDish').classList.toggle('photo',!!r.photo);document.querySelector('.dishpick span').textContent=r.photo?'Cambiar foto':'Añadir foto';const m=missing(r);
   $('rcPills').innerHTML=[r.mins?`<span>${esc(r.mins)}</span>`:'',r.serv?`<span>${esc(r.serv)} ${Number(r.serv)===1?'ración':'raciones'}</span>`:'',r.url?`<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener">Ver en ${esc(r.source==='blog'?(r.handle||'la web'):r.source)}</a>`:r.source?`<span>${esc(r.source==='blog'?(r.handle||'blog'):r.source)}</span>`:'',m.length?`<span class="miss">te falta: ${esc(m.join(', '))}</span>`:'<span class="ok">tienes todo</span>'].join('');
   const amt=r.amt||{};
   $('rcIng').innerHTML=[...r.ing.map(i=>{const it=BYID[i];if(!it)return'';const f=short(r,i),ok=f===0;
@@ -897,6 +908,12 @@ function showRecipe(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;S.rec=id
   const can=r.fridge||RECIPES.filter(x=>x.fridge).length<SLOTS.length;$('rStick').textContent=r.fridge?'Quitar de la nevera':'Pegar en la nevera';$('rStick').disabled=!can;
   setView('recipe');$('rc').scrollTop=0;setTimeout(()=>{try{$('rStick').focus({preventScroll:true})}catch(e){}},50)}
 $('rc').addEventListener('click',e=>{if(e.target===$('rc'))$('rBack').click()});
+$('rX').onclick=()=>$('rBack').click();
+function loadPhoto(r){return new Promise(ok=>{if(!r.photo)return ok();const im=new Image();im.onload=()=>{r._img=im;ok()};im.onerror=()=>ok();im.src=r.photo})}
+$('rcFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';const r=RECIPES.find(x=>x.id===S.rec);if(!f||!r)return;
+  const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const max=640,sc=Math.min(1,max/Math.max(im.width,im.height)),c=cv(Math.round(im.width*sc),Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    r.photo=c.toDataURL('image/jpeg',.8);loadPhoto(r).then(()=>{recCuts.delete(r.id);placeRecipes();save();showRecipe(r.id)})};im.onerror=()=>toast('No se ha podido abrir la foto');im.src=url});
+
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.view==='recipe')$('rBack').click();else if(S.view==='book')closeAll();else if(['menu','shop','name'].includes(S.view))$('ppDone').click()});
 $('pp').addEventListener('click',e=>{if(e.target===$('pp'))$('ppDone').click()});
 function openMenu(){closeAll();$('ppTitle').textContent='Menú de la semana';$('recNames').innerHTML=RECIPES.map(r=>`<option value="${esc(r.name)}"></option>`).join('');
@@ -1000,7 +1017,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   renderer.render(scene,camera)}
 
 const fontsReady=Promise.race([Promise.all(['700 40px Fredoka','700 40px Caveat','600 20px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))]);
-fontsReady.then(()=>{build();EXTRA=extraPick();
+fontsReady.then(()=>{build();Promise.all(RECIPES.filter(r=>r.photo).map(loadPhoto)).then(()=>{if(RECIPES.some(r=>r._img)){RECIPES.forEach(r=>{if(r._img)recCuts.delete(r.id)});placeRecipes()}});EXTRA=extraPick();
   $('aMag').innerHTML=Object.entries(MAGS).map(([k,m])=>`<button class="shape" type="button" data-m="${k}" aria-pressed="${k===aMag}" aria-label="Imán de ${m.name.toLowerCase()}"><img alt="" src="${cutout(m.draw(),6).f.toDataURL()}"></button>`).join('');
   $('aMag').addEventListener('click',e=>{const b=e.target.closest('.shape');if(!b)return;aMag=b.dataset.m;[...$('aMag').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
   setView('none');$('load').classList.add('done');requestAnimationFrame(loop);

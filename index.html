@@ -676,7 +676,7 @@ function tilesCanvas(){const cols=30,rows=18,t=64,c=cv(cols*t,rows*t),g=c.getCon
     for(let k=0;k<4;k++){const dx=side*(x0+.255+k*.5);B(.49,.76,.02,oak,dx,.48,.19);const kx=dx+(k%2?-.2:.2)*side;const kn=new THREE.Mesh(new THREE.SphereGeometry(.018,16,10),brass);kn.scale.z=.6;kn.position.set(kx,.76,.205);kn.castShadow=true;scene.add(kn)}
     if(side<0)B(w,.7,.35,oakSide,cx,1.83,-.245);
     if(side>0){buildMugShelf(B,oakSide);continue}
-    for(let k=0;k<4;k++){const dx=side*(x0+.255+k*.5),hs=(k%2?1:-1)*side,pv=new THREE.Group();pv.position.set(dx+hs*.245,1.83,-.06);scene.add(pv);
+    for(let k=0;k<4;k++){const dx=side*(x0+.255+k*.5),hs=(k%2?-1:1)*side,pv=new THREE.Group();pv.position.set(dx+hs*.245,1.83,-.06);scene.add(pv);
       const dm=new THREE.Mesh(new THREE.BoxGeometry(.49,.68,.02),oak);dm.position.x=-hs*.245;dm.castShadow=dm.receiveShadow=true;const live=k===0;if(live)dm.userData={cab:CABS.length};pv.add(dm);
       const kn=new THREE.Mesh(new THREE.SphereGeometry(.018,16,10),brass);kn.scale.z=.6;kn.position.set(-hs*.45,-.29,.015);kn.castShadow=true;if(live)kn.userData={cab:CABS.length};pv.add(kn);
       const inn=new THREE.Mesh(new THREE.PlaneGeometry(.47,.66),toon('#F4ECDD'));inn.position.set(dx,1.83,-.0695);inn.receiveShadow=true;scene.add(inn);

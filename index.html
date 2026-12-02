@@ -729,7 +729,7 @@ function mugTex(kind,col){const c=cv(512,128),g=c.getContext('2d');g.fillStyle=c
   if(kind==='text'){g.fillStyle='#FFFFFF';g.font='700 46px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('café',256,66)}
   if(kind==='flower'){for(let i=0;i<5;i++){g.fillStyle='#FFFFFF';g.beginPath();g.ellipse(256+Math.cos(i*1.256)*18,64+Math.sin(i*1.256)*18,12,12,0,0,7);g.fill()}g.fillStyle='#FFC233';g.beginPath();g.arc(256,64,11,0,7);g.fill()}
   const t=texOf(c);return t}
-function buildPlant(){const g=new THREE.Group();g.position.set(1.52,1.5125,-.31);scene.add(g);
+function buildPlant(){const g=new THREE.Group();g.position.set(1.5,1.8325,-.31);scene.add(g);
   const pot=new THREE.Mesh(new THREE.CylinderGeometry(.05,.038,.075,20),toon('#C8693E'));pot.position.y=.0375;pot.castShadow=true;g.add(pot);
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.054,.054,.015,20),toon('#B5582F'));rim.position.y=.072;g.add(rim);
   const soil=new THREE.Mesh(new THREE.CircleGeometry(.047,18),toon('#5A3A2A'));soil.rotation.x=-Math.PI/2;soil.position.y=.079;g.add(soil);
@@ -742,7 +742,7 @@ function buildMugShelf(B,wood){buildPlant();const shelfMat=toon('#C9A27A');[1.5,
   const lathe=(pts,mat)=>{const g=new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),32,Math.PI*.5);const m=new THREE.Mesh(g,mat);m.castShadow=true;return m};
   const SH=[{n:'clasica',p:[[.042,0],[.042,.1]],hd:1},{n:'alta',p:[[.033,0],[.034,.135]],hd:1},{n:'cappu',p:[[.03,0],[.045,.03],[.056,.075]],hd:1,sau:1},{n:'barril',p:[[.036,0],[.046,.045],[.038,.095]],hd:1},
     {n:'espresso',p:[[.026,0],[.03,.055]],hd:2,sau:1},{n:'conica',p:[[.03,0],[.05,.105]],hd:1},{n:'gato',p:[[.044,0],[.044,.09]],hd:1,cat:1},{n:'vaso',p:[[.032,0],[.038,.11]],glass:1},{n:'tacita',p:[[.022,0],[.04,.025],[.05,.06]],hd:2,sau:1}];
-  M.forEach(([k,col],i)=>{if(i===8||i===7||i===4)return;const row=i<5?0:1,n=row?4:5,j=row?i-5:i,x=.7+j*(row?.24:.2)+(row?.06:0),y=(row?1.82:1.5)+.0125,g=new THREE.Group();g.position.set(x,y,-.31);g.rotation.y=-.5+((i*37)%9)/9*.4;scene.add(g);g.scale.setScalar(1.35);{const hb=new THREE.Mesh(new THREE.BoxGeometry(.11,.15,.11),mugHitM);hb.position.y=.07;hb.userData={mug:MUGS.length};g.add(hb);g.userData.hit=hb;g.userData.base=[g.position.y,g.rotation.z];g.userData.t=-1;MUGS.push(g)}
+  M.forEach(([k,col],i)=>{if(i===8||i===7)return;const row=i<5?0:1,n=row?4:5,j=row?i-5:i,x=.7+j*(row?.24:.2)+(row?.06:0),y=(row?1.82:1.5)+.0125,g=new THREE.Group();g.position.set(x,y,-.31);g.rotation.y=-.5+((i*37)%9)/9*.4;scene.add(g);g.scale.setScalar(1.35);{const hb=new THREE.Mesh(new THREE.BoxGeometry(.11,.15,.11),mugHitM);hb.position.y=.07;hb.userData={mug:MUGS.length};g.add(hb);g.userData.hit=hb;g.userData.base=[g.position.y,g.rotation.z];g.userData.t=-1;MUGS.push(g)}
     const sh=SH[i%SH.length],rim=toon(col),inside=toon('#5A3A2A'),pts=sh.p,h=pts[pts.length-1][1],rt=pts[pts.length-1][0];let y0=0;
     if(sh.sau){const sc=new THREE.Mesh(new THREE.CylinderGeometry(rt*1.45,rt*1.1,.008,28),toon('#FFFFFF'));sc.position.y=.004;sc.castShadow=true;g.add(sc);const sr=new THREE.Mesh(new THREE.TorusGeometry(rt*1.3,.003,6,28),rim);sr.rotation.x=Math.PI/2;sr.position.y=.009;g.add(sr);y0=.008}
     if(sh.glass){const gm=new THREE.MeshToonMaterial({color:'#DDEFF6',transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});const b=lathe(pts,gm);b.castShadow=false;g.add(b);

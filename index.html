@@ -795,12 +795,11 @@ function profHTML(){const chips=(k,sug)=>`<div class="ptags">${PROF[k].map((t,i)
   <label class="plab">Tu nombre<input class="pin" id="pName" maxlength="30" value="${esc(PROF.name)}" placeholder="¿Cómo te llamas?" autocomplete="off"></label>
   ${dietHTML()}
   <div class="plab">No me gusta<small>No te lo propondré en el menú</small></div>${chips('no',NOSUG)}
-  <div class="plab">Quiero más de esto<small>Saldrá más a menudo</small></div>${chips('mas',MASUG)}
-  <button type="button" class="prow" id="pFr">Letras de la nevera<span>${esc(NAME)} ›</span></button>`}
+  <div class="plab">Quiero más de esto<small>Saldrá más a menudo</small></div>${chips('mas',MASUG)}`}
 function openProfile(){closeAll();PROF.asked=1;saveProf();$('ppTitle').textContent='Perfil';$('ppDone').parentNode.hidden=true;$('ppBody').innerHTML=profHTML();setView('prof');$('pp').classList.add('pprof');$('pp').scrollTop=0}
 const reProf=()=>{const y=$('pp').scrollTop;$('ppBody').innerHTML=profHTML();$('pp').scrollTop=y};
 $('ppBody').addEventListener('click',e=>{if(S.view!=='prof')return;if(dietClick(e)){reProf();return}const c=e.target.closest('[data-pc]'),d=e.target.closest('[data-pdel]'),s=e.target.closest('[data-psug]');
-  if(c){PROF.col=c.dataset.pc;saveProf();updFrame();reProf()}else if(d){const[k,i]=d.dataset.pdel.split(':');PROF[k].splice(+i,1);saveProf();reProf()}else if(s){const k=s.dataset.psug,v=s.dataset.v,o=k==='no'?'mas':'no';PROF[o]=PROF[o].filter(t=>norm(t)!==norm(v));PROF[k].push(v);saveProf();reProf()}else if(e.target.closest('#pFr'))openName()});
+  if(c){PROF.col=c.dataset.pc;saveProf();updFrame();reProf()}else if(d){const[k,i]=d.dataset.pdel.split(':');PROF[k].splice(+i,1);saveProf();reProf()}else if(s){const k=s.dataset.psug,v=s.dataset.v,o=k==='no'?'mas':'no';PROF[o]=PROF[o].filter(t=>norm(t)!==norm(v));PROF[k].push(v);saveProf();reProf()}});
 $('ppBody').addEventListener('submit',e=>{if(S.view!=='prof')return;if(dietSubmit(e)){reProf();const i2=document.querySelector('[data-padd="alx"] input');try{i2&&i2.focus()}catch(err){}return}const f=e.target.closest('[data-padd]');if(!f)return;e.preventDefault();const k=f.dataset.padd,v=f.querySelector('input').value.trim();if(!v)return;const o=k==='no'?'mas':'no';PROF[o]=PROF[o].filter(t=>norm(t)!==norm(v));if(!PROF[k].some(t=>norm(t)===norm(v)))PROF[k].push(v);saveProf();reProf();const inp=document.querySelector(`[data-padd="${k}"] input`);try{inp&&inp.focus()}catch(err){}});
 $('ppBody').addEventListener('input',e=>{if(S.view==='prof'&&e.target.id==='pName'){PROF.name=e.target.value.trim();saveProf()}});
 let FLOOR=null,PLANT=null;const CABS=[],MUGS=[],LOWO=[],DOBJ=[],DRAWERS=[],DRWK=['cubiertos','utensilios','trapos','cubiertos2','madera','rollos','trapos2','bolsas','tuppers'];const mugHitM=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});

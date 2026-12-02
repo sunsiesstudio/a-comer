@@ -914,7 +914,6 @@ function target(){const Wp=innerWidth,Hp=innerHeight,aspect=Wp/Hp,Hf=Math.max(20
   const co=CABS.findIndex(c=>c.to);if(co>=0&&!S.sel){v.set(CABS[co].cx,1.8,-.07);const d=fit(.8,.85);return{p:v.clone().add(new THREE.Vector3(0,-.12,d)),l:v}}
   const fo=fzs.findIndex(f=>f.to);
   if(fo>=0){const g=fzs[fo].g;v.set(0,g.position.y+.08,D/2+.42-.24);const d=fit(.95,.55);return{p:v.clone().addScaledVector(new THREE.Vector3(0,3,1).normalize(),d),l:v}}
-  if(S.door){const wide=aspect>.9,cx=(wide?-.32:-.12)+S.pan,d=fit(wide?2.05:1.4,1.5);return{p:new THREE.Vector3(cx+.12-S.pan*.5,1.36,.35+d),l:new THREE.Vector3(cx,1.26,0)}}
   const d=fit(1.45,2.25);return{p:new THREE.Vector3(S.pan,1.02,.35+d),l:new THREE.Vector3(S.pan,.98,0)}}
 function resize(){const dpr=Math.min(2,devicePixelRatio||1);renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight}
 addEventListener('resize',resize);resize();

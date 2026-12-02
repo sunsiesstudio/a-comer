@@ -196,6 +196,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 [hidden].ppfoot{display:none}
 #rc,#pp{position:fixed;inset:0;z-index:4;background:rgba(30,26,22,.45);overflow:hidden;padding:max(28px,calc(env(safe-area-inset-top) + 20px)) 12px max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center}
 #rc[hidden]{display:none}
+#rc .rcard{overscroll-behavior:none}
 .rchead{position:sticky;top:-22px;z-index:3;margin:-22px -20px 0;padding:22px 20px 10px;background:inherit;box-shadow:0 8px 10px -10px rgba(60,40,20,.25)}
 .rcard{position:relative;width:100%;max-width:440px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#FBF8F1;border-top:9px solid #E2602E;border-radius:6px 6px 14px 14px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:22px 20px 16px}
 .tape{position:absolute;top:-6px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-2deg);background:rgba(245,216,120,.85)}
@@ -1174,6 +1175,7 @@ function renderShop(){const A=autoItems(),M=SHOP.manual;const row=(x,key)=>`<li 
 $('ppBody').addEventListener('click',e=>{if(S.view!=='shop')return;const tk=e.target.closest('.tick'),dl=e.target.closest('.del');
   if(tk){const k=tk.dataset.k;if(k[0]==='a'){const x=autoItems()[+k.slice(1)];if(x){x.done?SHOP.doneAuto=SHOP.doneAuto.filter(t=>t!==x.t):SHOP.doneAuto.push(x.t)}}else{const x=SHOP.manual[+k.slice(1)];if(x)x.done=!x.done}savePapers();renderShop()}
   if(dl){SHOP.manual.splice(+dl.dataset.del.slice(1),1);savePapers();renderShop()}});
+{const rcEl=$('rc').querySelector('.rcard');let ty=0;rcEl.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});rcEl.addEventListener('touchmove',e=>{const dy=e.touches[0].clientY-ty;if((rcEl.scrollTop<=0&&dy>0)||(rcEl.scrollTop+rcEl.clientHeight>=rcEl.scrollHeight-1&&dy<0))e.preventDefault()},{passive:false})}
 $('ppX').onclick=()=>{if(S.view==='ticket'){TK=null;closeAll();return}$('ppDone').click()};$('ppDone').onclick=()=>{if(S.view==='ticket'){if(TK)applyTicket();closeAll();$('ppDone').textContent='Guardar';return}if(S.view==='food'){closeAll();$('ppDone').textContent='Guardar';return}if(S.view==='shop'&&$('shopIn')&&$('shopIn').value.trim()){SHOP.manual.push({t:$('shopIn').value.trim(),done:false});savePapers()}if(S.view==='menu')refreshMenu();else if(S.view==='name'){const v=($('nameIn').value||'').trim().slice(0,9);if(v){NAME=v;try{localStorage.setItem('acomer-nombre',v)}catch(e){}placeName()}}else refreshList();closeAll()};
 $('rBack').onclick=()=>{S.rec=null;if(S.fromBook){S.fromBook=0;openBook();return}if(S.fromMenu){S.fromMenu=0;openMenu();return}(S.door||fzs.some(f=>f.to))?showList():closeAll()};
 $('rStick').onclick=()=>{const r=RECIPES.find(x=>x.id===S.rec);if(!r)return;r.fridge=r.fridge?0:1;if(r.fridge){RECIPES=[r,...RECIPES.filter(x=>x!==r)]}placeRecipes(r.fridge?r.id:null);save();refreshList();toast(r.fridge?'Pegada en la nevera':'La has quitado de la nevera');showRecipe(r.id)};

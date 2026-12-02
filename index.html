@@ -191,7 +191,10 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .dishpick span{position:absolute;right:6px;bottom:6px;padding:4px 10px;border-radius:99px;background:rgba(43,43,51,.75);color:#fff;font:600 12px Inter,sans-serif}
 .mini{min-height:36px;padding:4px 12px;border:1.5px solid rgba(43,43,51,.25);border-radius:999px;background:transparent;font:600 13px Inter,sans-serif;color:#5E554C}
 .rcbtns{justify-content:flex-start}
-#rcTitle{font:700 28px/1.08 Fredoka,sans-serif;color:#2F7D5B;text-wrap:balance;padding-right:8px}
+#rcMag{position:absolute;top:-4px;left:50%;width:54px;height:54px;margin-left:-27px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));pointer-events:none}
+.rcfoot{position:static}
+#rc .rcard{padding-top:50px}
+#rcTitle{font:700 34px/1 Caveat,cursive;color:#2B2B33;text-wrap:balance;padding-right:8px}
 .ings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ing2{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border-radius:14px;background:#fff;box-shadow:0 1px 0 #E6DFD3,0 4px 10px rgba(60,40,20,.06);text-align:center}
 .ing2 img{width:46px;height:46px;object-fit:contain}
@@ -297,7 +300,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
     <p class="pantry" id="rcPan"></p>
     <h4>Paso a paso</h4>
     <ol class="steps" id="rcSteps"></ol>
-    <div class="rcfoot"><span class="brand">a comer</span><span id="rcMag"></span></div>
+    <div class="rcfoot"><span class="brand">a comer</span><img id="rcMag" alt=""></div>
     <div class="row rcbtns"><button class="mini" type="button" id="rStick"></button><button type="button" id="rBack" hidden>Cerrar</button></div>
   </article>
 </div>
@@ -796,10 +799,11 @@ box(T,H,D,metal,-W/2+T/2,yC,0);box(T,H,D,metal,W/2-T/2,yC,0);box(W,T,D,metal,0,B
 box(W,T,D,metal,0,FR0+T/2,0);box(W,.02,D-.04,metal,0,BASE+.31,0);
 box(W-.1,BASE,D-.12,toon('#9A9DA2'),0,BASE/2,0);
 const IW=W-2*T,Y0=FR0+T,IH=BASE+H-T-Y0;
-box(IW,IH,.004,inner,0,Y0+IH/2,-D/2+T+.003,fridge,false);
-for(const s of[-1,1])box(.004,IH,D-T,inner,s*(IW/2-.002),Y0+IH/2,T/2,fridge,false);
-box(IW,.004,D-T,inner,0,Y0+IH-.002,T/2,fridge,false);box(IW,.004,D-T,inner,0,Y0+.002,T/2,fridge,false);
-fridge.children.forEach(o=>{if(o.material===inner)o.receiveShadow=false});
+const inGrad=(a,b,spot)=>{const c=cv(64,256),g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,64,256);if(spot){const r=g.createRadialGradient(32,40,2,32,40,90);r.addColorStop(0,'rgba(255,250,235,.7)');r.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=r;g.fillRect(0,0,64,256)}return new THREE.MeshBasicMaterial({map:texOf(c)})};
+{const bk=box(IW,IH,.004,inGrad('#F3F1EB','#D9D5CC',1),0,Y0+IH/2,-D/2+T+.003,fridge,false);
+for(const s of[-1,1])box(.004,IH,D-T,inGrad('#E2DFD8','#C9C5BC'),s*(IW/2-.002),Y0+IH/2,T/2,fridge,false);
+box(IW,.004,D-T,new THREE.MeshBasicMaterial({color:'#E6E3DC'}),0,Y0+IH-.002,T/2,fridge,false);box(IW,.004,D-T,new THREE.MeshBasicMaterial({color:'#DAD6CE'}),0,Y0+.002,T/2,fridge,false);
+fridge.children.forEach(o=>{if(o.material&&o.material.isMeshBasicMaterial&&o.material.map||o.material&&o.material.isMeshBasicMaterial&&!o.material.transparent)o.receiveShadow=false})}
 const ZF=D/2-.16,ZB=-D/2+T;
 const glass=new THREE.MeshBasicMaterial({color:'#DCEFF6',transparent:true,opacity:.45,depthWrite:false});
 for(const y of[1.0,1.29,1.58]){const g=box(IW,.012,ZF-ZB,glass,0,y-.006,(ZF+ZB)/2,fridge,false);g.renderOrder=2;box(IW,.024,.02,white,0,y-.01,ZF)}
@@ -996,7 +1000,7 @@ function showRecipe(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;S.rec=id
     ...(r.extra||[]).map(e=>`<li class="ing2 miss" aria-label="${esc(e)}, falta"><span class="plus" aria-hidden="true">+</span><span class="nm">${esc(e)}</span><span class="st" aria-hidden="true">comprar</span></li>`)].join('');
   $('rcPan').innerHTML=(r.pantry||[]).length?`<b>De la despensa:</b> ${esc(r.pantry.join(', '))}`:'';
   const st=(r.steps||[]).filter(Boolean);$('rcSteps').innerHTML=st.length?st.map(x=>`<li><span>${esc(x)}</span></li>`).join(''):'<li><span>Aún no has escrito los pasos.</span></li>';
-  $('rcMag').textContent=`imán de ${MAGS[r.mag]?MAGS[r.mag].name.toLowerCase():'gato'}`;
+  {const card=$('rc').querySelector('.rcard'),pp=PAPERS[hashStr(r.id+r.name)%PAPERS.length];card.style.backgroundColor=pp;card.style.borderTopColor='transparent';$('rcMag').src=magURL(MAGS[r.mag]?r.mag:'gato')}
   const can=r.fridge||RECIPES.filter(x=>x.fridge).length<SLOTS.length;$('rStick').textContent=r.fridge?'Quitar de la nevera':'Pegar en la nevera';$('rStick').disabled=!can;
   setView('recipe');$('rc').scrollTop=0;setTimeout(()=>{try{$('rStick').focus({preventScroll:true})}catch(e){}},50)}
 $('rc').addEventListener('click',e=>{if(e.target===$('rc'))$('rBack').click()});
@@ -1183,7 +1187,7 @@ let last=performance.now();
 const appr=(k,to,dt,dur)=>k+Math.sign(to-k)*Math.min(Math.abs(to-k),dt/dur);
 const back=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;const dur=RM?.12:1;
-  S.doorK=appr(S.doorK,S.door,dt,dur*1.1);door.rotation.y=-2.1*ease(S.doorK);lamp.intensity=.5*Math.min(1,S.doorK*3);
+  S.doorK=appr(S.doorK,S.door,dt,dur*1.1);door.rotation.y=-2.1*ease(S.doorK);lamp.intensity=.3*Math.min(1,S.doorK*3);
   if(!S.door)S.cr=0;S.crK=appr(S.crK,S.cr,dt,dur*.6);crisper.position.z=ZF+.26*ease(S.crK);
   fzs.forEach(f=>{f.k=appr(f.k,f.to,dt,dur*.7);f.g.position.z=D/2+.42*ease(f.k)});
   L.f+=(dayF-L.f)*.05;L.on+=((lightOn?1:0)-L.on)*.12;amb.intensity=.14+.44*L.f+.3*L.on*(1-L.f*.6);sun.intensity=.5*L.f;moon.intensity=.35*(1-L.f)*(1-L.on);kitchen.intensity=.75*L.on*(1-L.f*.5);

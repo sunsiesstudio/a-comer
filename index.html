@@ -758,11 +758,11 @@ const CT=.92,sink=new THREE.Group();sink.position.set(1.13,CT,-.1);scene.add(sin
   for(const z of[-.085,.085])for(let k=0;k<8;k++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.06,6),wire);w.position.set(-.12+k*.034,.04,z);rack.add(w)}
   for(const z of[-.085,.085]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.27,6),wire);t.rotation.z=Math.PI/2;t.position.set(0,.07,z);rack.add(t)}
   const clean=new THREE.Group();rack.add(clean);sink.userData.clean=clean;
-  const pc=cv(256,256),pg2=pc.getContext('2d');pg2.fillStyle='#FFFFFF';pg2.beginPath();pg2.arc(128,128,126,0,7);pg2.fill();pg2.fillStyle='#EEF1F4';pg2.beginPath();pg2.arc(128,128,84,0,7);pg2.fill();
-  pg2.strokeStyle='#2F6FD6';pg2.lineWidth=7;pg2.beginPath();pg2.arc(128,128,112,0,7);pg2.stroke();pg2.lineWidth=3;pg2.beginPath();pg2.arc(128,128,100,0,7);pg2.stroke();
-  pg2.fillStyle='rgba(255,255,255,.9)';pg2.beginPath();pg2.ellipse(96,90,26,9,-.6,0,7);pg2.fill();
-  const plateTop=toon(0xffffff,{map:texOf(pc)}),plateEdge=toon('#DCE4EC');
-  for(let i=0;i<4;i++){const pl=new THREE.Mesh(new THREE.CylinderGeometry(.08-(i%2)*.008,.08-(i%2)*.008,.012,32),[plateEdge,plateTop,plateTop]);pl.rotation.set(Math.PI/2-.2,0,0);pl.position.set(-.1+i*.034,.085-(i%2)*.008,0);pl.castShadow=true;clean.add(pl)}
+  const plateM=toon('#FFFFFF',{side:THREE.DoubleSide}),rimB=toon('#2F6FD6'),prof=[[0,0],[.04,0],[.046,.004],[.062,.012],[.075,.016],[.078,.018]].map(([r,y])=>new THREE.Vector2(r,y));
+  [['#2F6FD6',-.1],['#E8434F',-.072],['#2F6FD6',-.044],['#3FA35B',-.016]].forEach(([col,x],i)=>{const pl=new THREE.Group();const d=new THREE.Mesh(new THREE.LatheGeometry(prof,40),plateM);d.castShadow=true;pl.add(d);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.07,.0028,6,40),toon(col));ring.rotation.x=Math.PI/2;ring.position.y=.0142;pl.add(ring);
+    const ft=new THREE.Mesh(new THREE.TorusGeometry(.04,.003,6,30),toon('#E6E9EE'));ft.rotation.x=Math.PI/2;ft.position.y=.001;pl.add(ft);
+    pl.rotation.set(Math.PI/2-.22,0,0);pl.position.set(x+.01,.082,-.06+i*.032);clean.add(pl)});
   const gm=new THREE.MeshToonMaterial({color:'#A9D8EA',transparent:true,opacity:.62,side:THREE.DoubleSide,depthWrite:false}),gr=toon('#7FB8D0');
   for(let i=0;i<2;i++){const gl=new THREE.Mesh(new THREE.CylinderGeometry(.03,.026,.1,20,1,true),gm);gl.position.set(.075+i*.06,.062,i?.04:-.03);clean.add(gl);
     const bt=new THREE.Mesh(new THREE.CircleGeometry(.026,20),gm);bt.rotation.x=Math.PI/2;bt.position.set(gl.position.x,.112,gl.position.z);clean.add(bt);
@@ -938,7 +938,7 @@ canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};drag=nu
   try{canvas.setPointerCapture(e.pointerId)}catch(err){}});
 canvas.addEventListener('pointermove',e=>{if(drag&&down){if(!drag.on&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>7){drag.on=true;scene.attach(drag.g);drag.g.position.z=D/2+DZ+.035;drag.g.scale.setScalar(1.06)}
     if(drag.on){const hp=dragPoint(e.clientX,e.clientY,new THREE.Vector3());if(hp){drag.g.position.x=Math.max(-W/2+.04,Math.min(W/2-.04,hp.x+drag.off[0]));drag.g.position.y=Math.max(BASE+.03,Math.min(BASE+H-.04,hp.y+drag.off[1]))}return}}
-  if(pan&&down){const dx=e.clientX-pan.x;if(Math.abs(dx)>8||pan.on){pan.on=true;S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.8)):Math.max(-.5,Math.min(.72,pan.p-dx/innerWidth*2.2))}}
+  if(pan&&down){const dx=e.clientX-pan.x;if(Math.abs(dx)>8||pan.on){pan.on=true;S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.8)):Math.max(-.5,Math.min(.92,pan.p-dx/innerWidth*2.2))}}
   if(e.pointerType==='mouse'||down){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;lastMove=performance.now()}
   if(e.pointerType==='mouse')canvas.classList.toggle('hot',!!pick(e.clientX,e.clientY))});
 let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=drag.g.position.y,sn=y>=FR0?'door':y>=BASE+.31?'fz1':'fz0',tgt=SURF[sn]();drag.g.scale.setScalar(1);tgt.attach(drag.g);drag.g.position.z=DZ+.012+(++zcnt%40)*.0022;POS[drag.g.userData.drag]=[+drag.g.position.x.toFixed(4),+drag.g.position.y.toFixed(4),sn];savePos();drag=null;down=null;return}drag=null;if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(e.target!==canvas||moved>10)return;

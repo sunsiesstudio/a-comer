@@ -729,12 +729,20 @@ function mugTex(kind,col){const c=cv(512,128),g=c.getContext('2d');g.fillStyle=c
   if(kind==='text'){g.fillStyle='#FFFFFF';g.font='700 46px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('café',256,66)}
   if(kind==='flower'){for(let i=0;i<5;i++){g.fillStyle='#FFFFFF';g.beginPath();g.ellipse(256+Math.cos(i*1.256)*18,64+Math.sin(i*1.256)*18,12,12,0,0,7);g.fill()}g.fillStyle='#FFC233';g.beginPath();g.arc(256,64,11,0,7);g.fill()}
   const t=texOf(c);return t}
-function buildMugShelf(B,wood){const shelfMat=toon('#C9A27A');[1.5,1.82].forEach(y=>{B(1.05,.025,.18,shelfMat,1.12,y,-.33);B(.02,.05,.1,shelfMat,.62,y-.035,-.37);B(.02,.05,.1,shelfMat,1.62,y-.035,-.37)});
+function buildPlant(){const g=new THREE.Group();g.position.set(1.52,1.5125,-.31);scene.add(g);
+  const pot=new THREE.Mesh(new THREE.CylinderGeometry(.05,.038,.075,20),toon('#C8693E'));pot.position.y=.0375;pot.castShadow=true;g.add(pot);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.054,.054,.015,20),toon('#B5582F'));rim.position.y=.072;g.add(rim);
+  const soil=new THREE.Mesh(new THREE.CircleGeometry(.047,18),toon('#5A3A2A'));soil.rotation.x=-Math.PI/2;soil.position.y=.079;g.add(soil);
+  const lg=[toon('#3FA35B'),toon('#2F7D4A'),toon('#5DBB6E')],leaf=(x,y,z,s,r)=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.016*s,8,6),lg[Math.floor(Math.random()*3)]);l.scale.set(1.4,.55,1);l.position.set(x,y,z);l.rotation.set(r,Math.random()*3,Math.random()-.5);l.castShadow=true;g.add(l)};
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;leaf(Math.cos(a)*.035,.095+Math.random()*.03,Math.sin(a)*.035,1.3,.3)}
+  [[-.03,.05,9],[.025,.07,12],[.045,.02,7],[-.045,.03,10]].forEach(([x0,z0,n])=>{for(let k=0;k<n;k++){const t=k/n;const y=.08-k*.032,z=z0+Math.min(.09,k*.03),x=x0+Math.sin(k*.9)*.012;leaf(x,y,z,1-t*.35,.9);if(k%2)leaf(x+.012,y-.012,z+.004,.8,1.1)}
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0025,n*.032,5),lg[1]);st.position.set(x0,.08-n*.016,z0+.06);g.add(st)});return g}
+function buildMugShelf(B,wood){buildPlant();const shelfMat=toon('#C9A27A');[1.5,1.82].forEach(y=>{B(1.05,.025,.18,shelfMat,1.12,y,-.33);B(.02,.05,.1,shelfMat,.62,y-.035,-.37);B(.02,.05,.1,shelfMat,1.62,y-.035,-.37)});
   const M=[['smile','#FFC233'],['dots','#2F6FD6'],['cat','#F2A7B8'],['stripes','#E8434F'],['heart','#FFFFFF'],['text','#3FA35B'],['flower','#9B6BE0'],['dots','#F2782E'],['smile','#7FC3EA']];
   const lathe=(pts,mat)=>{const g=new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),32,Math.PI*.5);const m=new THREE.Mesh(g,mat);m.castShadow=true;return m};
   const SH=[{n:'clasica',p:[[.042,0],[.042,.1]],hd:1},{n:'alta',p:[[.033,0],[.034,.135]],hd:1},{n:'cappu',p:[[.03,0],[.045,.03],[.056,.075]],hd:1,sau:1},{n:'barril',p:[[.036,0],[.046,.045],[.038,.095]],hd:1},
     {n:'espresso',p:[[.026,0],[.03,.055]],hd:2,sau:1},{n:'conica',p:[[.03,0],[.05,.105]],hd:1},{n:'gato',p:[[.044,0],[.044,.09]],hd:1,cat:1},{n:'vaso',p:[[.032,0],[.038,.11]],glass:1},{n:'tacita',p:[[.022,0],[.04,.025],[.05,.06]],hd:2,sau:1}];
-  M.forEach(([k,col],i)=>{if(i===8)return;const row=i<5?0:1,n=row?4:5,j=row?i-5:i,x=.7+j*(row?.24:.2)+(row?.06:0),y=(row?1.82:1.5)+.0125,g=new THREE.Group();g.position.set(x,y,-.31);g.rotation.y=-.5+((i*37)%9)/9*.4;scene.add(g);g.scale.setScalar(1.35);{const hb=new THREE.Mesh(new THREE.BoxGeometry(.11,.15,.11),mugHitM);hb.position.y=.07;hb.userData={mug:MUGS.length};g.add(hb);g.userData.hit=hb;g.userData.base=[g.position.y,g.rotation.z];g.userData.t=-1;MUGS.push(g)}
+  M.forEach(([k,col],i)=>{if(i===8||i===7||i===4)return;const row=i<5?0:1,n=row?4:5,j=row?i-5:i,x=.7+j*(row?.24:.2)+(row?.06:0),y=(row?1.82:1.5)+.0125,g=new THREE.Group();g.position.set(x,y,-.31);g.rotation.y=-.5+((i*37)%9)/9*.4;scene.add(g);g.scale.setScalar(1.35);{const hb=new THREE.Mesh(new THREE.BoxGeometry(.11,.15,.11),mugHitM);hb.position.y=.07;hb.userData={mug:MUGS.length};g.add(hb);g.userData.hit=hb;g.userData.base=[g.position.y,g.rotation.z];g.userData.t=-1;MUGS.push(g)}
     const sh=SH[i%SH.length],rim=toon(col),inside=toon('#5A3A2A'),pts=sh.p,h=pts[pts.length-1][1],rt=pts[pts.length-1][0];let y0=0;
     if(sh.sau){const sc=new THREE.Mesh(new THREE.CylinderGeometry(rt*1.45,rt*1.1,.008,28),toon('#FFFFFF'));sc.position.y=.004;sc.castShadow=true;g.add(sc);const sr=new THREE.Mesh(new THREE.TorusGeometry(rt*1.3,.003,6,28),rim);sr.rotation.x=Math.PI/2;sr.position.y=.009;g.add(sr);y0=.008}
     if(sh.glass){const gm=new THREE.MeshToonMaterial({color:'#DDEFF6',transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});const b=lathe(pts,gm);b.castShadow=false;g.add(b);
@@ -895,7 +903,7 @@ const WASH=[];{const gt=(a0,a1)=>{const c=cv(8,128),g=c.getContext('2d'),gr=g.cr
   wash(2.0,.56,-1.58,1.2,-.404,0,.62);wash(2.0,.3,-1.58,.923,-.26,-Math.PI/2,.4);
   wash(.96,.56,1.12,1.2,-.404,0,.42);wash(.96,.3,1.12,.923,-.26,-Math.PI/2,.26);wash(.96,.3,1.12,1.65,-.404,0,.38);
   const ob=new THREE.PointLight(0xFFD4A0,0,1.2,2);ob.position.set(-1.6,1.12,-.15);ob.userData.i=.5;scene.add(ob);UNDER.push(ob);const ob2=new THREE.PointLight(0xFFD4A0,0,1,2);ob2.position.set(1.12,1.12,-.15);ob2.userData.i=.35;scene.add(ob2);UNDER.push(ob2)}
-const clock=new THREE.Group();clock.position.set(1.5,1.918,-.31);clock.rotation.y=-.25;clock.scale.setScalar(.48);scene.add(clock);
+const clock=new THREE.Group();clock.position.set(1.26,1.918,-.31);clock.rotation.y=-.25;clock.scale.setScalar(.48);scene.add(clock);
 {const c=cv(512,512),g=c.getContext('2d');g.fillStyle='#FFFDF6';g.beginPath();g.arc(256,256,250,0,7);g.fill();g.fillStyle='#2B2B33';g.font='700 62px Fredoka,sans-serif';g.textAlign='center';g.textBaseline='middle';
   for(let h=1;h<=12;h++){const a=h/12*Math.PI*2;g.fillText(String(h),256+Math.sin(a)*188,262-Math.cos(a)*188)}for(let m=0;m<60;m++){if(m%5===0)continue;const a=m/60*Math.PI*2;g.beginPath();g.arc(256+Math.sin(a)*228,256-Math.cos(a)*228,4,0,7);g.fill()}
   g.fillStyle='#E8434F';g.font='600 30px Fredoka,sans-serif';g.fillText('Barcelona',256,345);

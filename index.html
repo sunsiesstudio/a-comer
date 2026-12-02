@@ -258,7 +258,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .paper #ppTitle{font:700 36px/40px Caveat,cursive;color:var(--ink);margin-bottom:0}
 .days{display:grid;gap:0;margin-top:0}
 .day{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px}
-.day{align-items:center;padding:2px 0;border-bottom:1px solid #EEE8DE}.dl{font:600 13px Inter,sans-serif;color:#E2453C}.mc{display:grid;gap:0}.sl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hand.cena{color:#2F6FD6}.mh{display:flex;gap:12px;height:40px;align-items:center;margin:0 0 0 52px;font:600 12px Inter,sans-serif;color:#8A8178}.mh .c{color:#2F6FD6}
+.day{align-items:center;padding:2px 0;border-bottom:1px solid #EEE8DE}.dl{font:600 13px Inter,sans-serif;color:#E2453C}.mc{display:grid;gap:0}.sl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hand.cena{color:#2B2B33}.mh{display:flex;gap:12px;height:40px;align-items:center;margin:0 0 0 52px;font:600 12px Inter,sans-serif;color:#8A8178}.mh .c{color:#2F6FD6}
 .days .hand{font-size:21px;height:40px;min-height:40px;padding:0 2px;line-height:40px}.days .hand:not(.cena){border-bottom:0}.day{grid-template-columns:44px minmax(0,1fr);padding:0}
 .hand{width:100%;min-height:44px;border:0;border-bottom:1.5px dashed #C9C2B6;background:transparent;font:700 24px Caveat,cursive;padding:4px 2px}
 .hand:focus{outline:none;border-bottom-color:var(--ink)}
@@ -632,10 +632,10 @@ function recipeArt(r){const hsh=hashStr(r.id+r.name),paper=PAPERS[hsh%PAPERS.len
    ['#6B6258',g=>{const t=[...r.ing.map(id=>BYID[id]?BYID[id].one:id),...(r.extra||[])].join(' · ');label2(g,t,150,300,264,19,IN)}]])}
 let MENU=[['lun','Pasta cremosa con espinacas','Tortilla de espinacas'],['mar','Arroz con pollo y pimiento','Huevos turcos'],['mié','Crema de zanahoria','Sándwich de queso'],['jue','Merluza con guisantes','Yogur con compota'],['vie','Arroz frito','Pizza casera'],['sáb','¡Comemos fuera!','Ensalada'],['dom','Paella en familia','Sobras']];
 function menuArt(){return art(440,620,[['#FFFFFF',g=>g.fillRect(0,0,440,620)],['#C9DDF0',g=>{g.lineWidth=2;for(let i=0;i<7;i++){const y=156+i*64;g.beginPath();g.moveTo(24,y);g.lineTo(416,y);g.stroke()}}],
-  [C.ink,g=>{g.font='700 44px Caveat, cursive';g.fillText('Menú de la semana',30,84);g.font='600 17px Inter, sans-serif';g.fillText('comida',30,128);g.fillStyle=C.blue;g.fillText('cena',100,128)}],
+  [C.ink,g=>{g.font='700 44px Caveat, cursive';g.fillText('Menú de la semana',30,84)}],
   [C.red,g=>{g.font='600 20px Inter, sans-serif';MENU.forEach(([d],i)=>g.fillText(d,28,186+i*64))}],
   [C.ink,g=>{MENU.forEach(([,m],i)=>{const t=m||'–';fitText(g,t,330,28,CA);g.fillText(t,84,182+i*64)})}],
-  [C.blue,g=>{MENU.forEach(([,,c],i)=>{const t=c||'–';fitText(g,t,330,24,CA);g.fillText(t,84,208+i*64)})}]])}
+  [C.ink,g=>{MENU.forEach(([,,c],i)=>{const t=c||'–';fitText(g,t,330,24,CA);g.fillText(t,84,208+i*64)})}]])}
 let SHOP={manual:[],doneAuto:[]};
 try{const s=JSON.parse(localStorage.getItem('acomer-papeles-v1')||'null');if(s){if(Array.isArray(s.menu)&&s.menu.length===7)MENU=s.menu.map((r,i)=>[MENU[i][0],r[1]||'',r.length>2?r[2]||'':MENU[i][2]]);if(s.shop&&Array.isArray(s.shop.manual))SHOP=s.shop}}catch(e){}
 const savePapers=()=>{try{localStorage.setItem('acomer-papeles-v1',JSON.stringify({menu:MENU,shop:SHOP}))}catch(e){}};

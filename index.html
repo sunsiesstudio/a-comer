@@ -273,6 +273,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .ppfoot{position:relative;margin:8px -18px -16px -66px;padding:12px 18px 16px;background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
 .ppfoot .btn{width:100%}
 .paper #ppTitle{padding-right:44px}
+#pp:has(#ppEx:not([hidden])) #ppTitle{padding-right:104px}
 .paper #ppTitle{font:700 36px/40px Caveat,cursive;color:var(--ink);margin-bottom:0}
 .days{display:grid;gap:0;margin-top:0}
 .day{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px}
@@ -659,7 +660,8 @@ try{const s=JSON.parse(localStorage.getItem('acomer-papeles-v1')||'null');if(s){
 let HIST={};try{HIST=JSON.parse(localStorage.getItem('acomer-hist')||'{}')||{}}catch(e){}
 const noteHist=()=>{const t=Date.now();MENU.forEach(([,m,c])=>[m,c].forEach(x=>{x=(x||'').trim();if(x.length>2&&!/fuera|sobras/i.test(x))HIST[x]=t}));try{localStorage.setItem('acomer-hist',JSON.stringify(HIST))}catch(e){}};
 const savePapers=()=>{try{localStorage.setItem('acomer-papeles-v1',JSON.stringify({menu:MENU,shop:SHOP}))}catch(e){}};
-function autoItems(){const m=new Map();ITEMS.filter(i=>!i.qty).forEach(i=>m.set(i.one,''));RECIPES.filter(r=>r.fridge).forEach(r=>(r.extra||[]).forEach(e=>{if(!m.has(e))m.set(e,'para '+r.name)}));return[...m].map(([t,why])=>({t,why,auto:1,done:SHOP.doneAuto.includes(t)}))}
+function autoRaw(){const m=new Map();ITEMS.filter(i=>!i.qty).forEach(i=>m.set(i.one,''));RECIPES.filter(r=>r.fridge).forEach(r=>(r.extra||[]).forEach(e=>{if(!m.has(e))m.set(e,'para '+r.name)}));return m}
+function autoItems(){const m=autoRaw();if(!Array.isArray(SHOP.hide))SHOP.hide=[];return[...m].filter(([t])=>!SHOP.hide.includes(t)).map(([t,why])=>({t,why,auto:1,done:SHOP.doneAuto.includes(t)}))}
 function listItems(){return[...autoItems().filter(x=>!x.done).map(x=>x.t),...SHOP.manual.filter(x=>!x.done).map(x=>x.t)]}
 function listArt(){return art(320,440,[['#FFFFFF',g=>g.fillRect(0,0,320,440)],['#C9DDF0',g=>{g.lineWidth=2;for(let y=110;y<430;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(320,y);g.stroke()}}],
   ['#F2A7B8',g=>{g.lineWidth=2;g.beginPath();g.moveTo(44,0);g.lineTo(44,440);g.stroke()}],['#D8D2C8',g=>{for(let y=40;y<440;y+=80){g.beginPath();g.arc(20,y,8,0,7);g.fill()}}],
@@ -1189,14 +1191,14 @@ async function exportShop(){const L=[...autoItems(),...SHOP.manual].filter(x=>!x
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Lista de la compra'});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function openShop(){closeAll();$('ppDone').textContent='Guardar';$('ppTitle').textContent='Lista de la compra';$('ppDone').parentNode.hidden=true;renderShop();setView('shop');$('pp').scrollTop=0}
-function renderShop(){const A=autoItems(),M=SHOP.manual;const row=(x,key)=>`<li class="${x.done?'done':''}"><button class="tick" type="button" data-k="${key}" aria-pressed="${!!x.done}" aria-label="${x.done?'Desmarcar':'Marcar'} ${esc(x.t)}"><span class="box${x.done?' on':''}">${x.done?CHECK:''}</span></button><span class="t">${esc(x.t)}${x.why?`<small>${esc(x.why)}</small>`:''}</span>${key[0]==='m'?`<button class="del" type="button" data-del="${key}" aria-label="Borrar ${esc(x.t)}">×</button>`:''}</li>`;
+function renderShop(){if(Array.isArray(SHOP.hide)&&SHOP.hide.length){const raw=autoRaw();SHOP.hide=SHOP.hide.filter(t=>raw.has(t))}const A=autoItems(),M=SHOP.manual;const row=(x,key)=>`<li class="${x.done?'done':''}"><button class="tick" type="button" data-k="${key}" aria-pressed="${!!x.done}" aria-label="${x.done?'Desmarcar':'Marcar'} ${esc(x.t)}"><span class="box${x.done?' on':''}">${x.done?CHECK:''}</span></button><span class="t">${esc(x.t)}${x.why?`<small>${esc(x.why)}</small>`:''}</span><button class="del" type="button" data-del="${key}" aria-label="Borrar ${esc(x.t)}">×</button></li>`;
   $('ppBody').innerHTML=`<ul class="shop">${A.map((x,i)=>row(x,'a'+i)).join('')}${M.map((x,i)=>row(x,'m'+i)).join('')}</ul>${!A.length&&!M.length?'<p class="muted">No te falta nada.</p>':''}
    <form class="addrow" id="shopAdd"><input class="hand" id="shopIn" maxlength="40" placeholder="Escribe y pulsa intro…" aria-label="Añadir a la lista" autocomplete="off" enterkeyhint="done"></form>`;
   $('ppEx').hidden=!(A.length||M.length);$('ppEx').onclick=exportShop;
   $('shopAdd').onsubmit=ev=>{ev.preventDefault();const t=$('shopIn').value.trim();if(!t)return;SHOP.manual.push({t,done:false});savePapers();renderShop();try{$('shopIn').focus()}catch(e){}}}
 $('ppBody').addEventListener('click',e=>{if(S.view!=='shop')return;const tk=e.target.closest('.tick'),dl=e.target.closest('.del');
   if(tk){const k=tk.dataset.k;if(k[0]==='a'){const x=autoItems()[+k.slice(1)];if(x){x.done?SHOP.doneAuto=SHOP.doneAuto.filter(t=>t!==x.t):SHOP.doneAuto.push(x.t)}}else{const x=SHOP.manual[+k.slice(1)];if(x)x.done=!x.done}savePapers();renderShop()}
-  if(dl){SHOP.manual.splice(+dl.dataset.del.slice(1),1);savePapers();renderShop()}});
+  if(dl){const k=dl.dataset.del;if(k[0]==='a'){const x=autoItems()[+k.slice(1)];if(x){if(!Array.isArray(SHOP.hide))SHOP.hide=[];SHOP.hide.push(x.t)}}else SHOP.manual.splice(+k.slice(1),1);savePapers();renderShop()}});
 {const rcEl=$('rc').querySelector('.rcard');let ty=0;rcEl.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});rcEl.addEventListener('touchmove',e=>{const dy=e.touches[0].clientY-ty;if((rcEl.scrollTop<=0&&dy>0)||(rcEl.scrollTop+rcEl.clientHeight>=rcEl.scrollHeight-1&&dy<0))e.preventDefault()},{passive:false})}
 $('ppX').onclick=()=>{if(S.view==='ticket'){TK=null;closeAll();return}$('ppDone').click()};$('ppDone').onclick=()=>{if(S.view==='ticket'){if(TK)applyTicket();closeAll();$('ppDone').textContent='Guardar';return}if(S.view==='food'){closeAll();$('ppDone').textContent='Guardar';return}if(S.view==='shop'&&$('shopIn')&&$('shopIn').value.trim()){SHOP.manual.push({t:$('shopIn').value.trim(),done:false});savePapers()}if(S.view==='menu')refreshMenu();else if(S.view==='name'){const v=($('nameIn').value||'').trim().slice(0,9);if(v){NAME=v;try{localStorage.setItem('acomer-nombre',v)}catch(e){}placeName()}}else refreshList();closeAll()};
 $('rBack').onclick=()=>{S.rec=null;if(S.fromBook){S.fromBook=0;openBook();return}if(S.fromMenu){S.fromMenu=0;openMenu();return}(S.door||fzs.some(f=>f.to))?showList():closeAll()};

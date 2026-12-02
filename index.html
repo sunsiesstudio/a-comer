@@ -111,6 +111,7 @@ input[type=date],input[type=text]{min-height:44px;padding:8px 12px;border:1.5px 
 .field{display:grid;gap:6px;margin-top:12px}
 .field>label,.field>span{font:600 14px Inter,sans-serif}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
+.mealpick{display:flex;flex-wrap:wrap;gap:8px}.mealpick button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E1DACE;background:#FFFDF6;font:600 14px Inter,sans-serif;color:#2B2B33}.mealpick button[aria-pressed=true]{background:#2B2B33;border-color:#2B2B33;color:#fff}
 #aMag{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;max-height:236px;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch}#aMag .shape{width:100%;height:56px}#aMag .shape img{width:44px;height:44px}
 .tog{min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:12px;background:#FBFAF7;font:700 20px Caveat,cursive}
 .tog[aria-pressed=true]{border-color:var(--ink);background:#FFF3B0}
@@ -255,7 +256,13 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .paper .day{border-bottom:0}
 #ppBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-right:-10px;padding-right:10px}
 #pp{align-items:stretch}
-#pp.pmenu{align-items:center;padding-right:0}#pp.pmenu .rcard.paper{height:auto;max-height:100%;max-width:none;border-radius:4px 0 0 4px;padding-right:0}#pp.pmenu .mgwrap{margin-right:0;padding-right:0}#pp.pmenu #ppX{right:12px}#pp.pmenu .mslot textarea{min-height:40px}
+#pp.pmenu{align-items:center;padding-right:0}#pp.pmenu .rcard.paper{height:auto;max-height:100%;max-width:none;border-radius:4px 0 0 4px;padding-right:0}#pp.pmenu .mgwrap{margin-right:0;padding-right:0}#pp.pmenu #ppX{right:12px}#pp.pmenu .mslot textarea{min-height:40px}#pp.pmenu .rcard.paper{background:#fff;padding-left:24px}#pp.pmenu .rcard.paper::before{display:none}#pp.pmenu .mslot{background:#fff;border-color:#C9DDF0;border-radius:10px}#pp.pmenu .mplan{margin-left:0}
+#pp.pprof{align-items:center}#pp.pprof .rcard.paper{height:auto;max-height:92%;max-width:360px;padding:22px 20px 20px;border-radius:22px;background:#FFFDF6;box-shadow:0 18px 40px rgba(0,0,0,.3);overflow:auto}#pp.pprof .rcard.paper::before{display:none}#pp.pprof #ppTitle{font:700 24px/1.2 Fredoka,sans-serif}#pp.pprof .ppfoot{display:none}#pp.pprof #ppBody{margin:0;padding:0}
+.phead{display:flex;align-items:center;gap:16px;margin:8px 0 18px}.pav{width:76px;height:95px;border-radius:6px;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);object-fit:cover}.pcol{display:flex;flex-wrap:wrap;gap:10px;max-width:150px}.pcol button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #E4DED4}.pcol button[aria-pressed=true]{box-shadow:0 0 0 2px #2B2B33}
+.plab{display:flex;flex-direction:column;gap:6px;font:600 15px Inter,sans-serif;color:#2B2B33;margin:16px 0 8px}.plab small{font-weight:400;font-size:13px;color:#8A8178}.pin{min-height:44px;border:1.5px solid #E4DED4;border-radius:12px;padding:8px 12px;font:16px Inter,sans-serif;background:#fff}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}.ptag{display:inline-flex;align-items:center;gap:2px;background:#2B2B33;color:#fff;border-radius:999px;padding:4px 4px 4px 12px;font-size:15px}.ptag button{width:30px;height:30px;border:0;background:none;color:#fff;font-size:18px;border-radius:50%}
+.psug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.psug button{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px dashed #D6CEC2;background:transparent;font:14px Inter,sans-serif;color:#6B6258}
+.paddf input{width:100%;min-height:44px;margin-top:8px;border:1.5px solid #E4DED4;border-radius:12px;padding:8px 12px;font:16px Inter,sans-serif;background:#fff;outline:none}.paddf input:focus{border-color:#2B2B33}.prow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;margin-top:20px;padding:0 4px;border:0;border-top:1px solid #EEE7DC;background:none;font:600 15px Inter,sans-serif;color:#2B2B33}.prow span{font-weight:400;color:#8A8178}
 #pp.pmini{align-items:center}
 #pp.pmini .rcard.paper{height:auto;max-width:320px;padding:22px 20px 18px;border-radius:22px;background:#FFFDF6;box-shadow:0 18px 40px rgba(0,0,0,.3)}
 #pp.pmini .rcard.paper::before{display:none}
@@ -276,6 +283,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .mchip.ok{border-color:#3FA35B;background:#EAF6EE}.mchip.ok i{font-style:normal;color:#2F7D5B;margin-right:5px}.mchip.past{border-style:dashed;color:#6E665D}
 .mleg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0!important}.mleg span{font:500 11px Inter,sans-serif;white-space:nowrap}.mleg .lg1{color:#2F7D5B}.mleg .lg2{color:#2B2B33}.mleg .lg3{color:#8A8178}
 .mgwrap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -18px 0 0;padding:2px 18px 10px 0;scrollbar-width:none}.mgwrap::-webkit-scrollbar{display:none}
+.mplan{margin:6px 18px 4px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.mpgo{display:inline-flex;align-items:center;gap:8px}.mpnote{margin:0;font-size:13px;color:#8A8178}.mpres{margin:0;font-size:15px;line-height:1.4}.mpbuy{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}.mpbuy li{background:#F1F5FA;border-radius:999px;padding:5px 12px;font-size:14px}.mprow{display:flex;gap:8px}.mini.ghost{background:transparent;box-shadow:none;text-decoration:underline}
 .mcol{flex:0 0 176px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
 .mcol h4{display:flex;align-items:center;gap:6px;height:34px;margin:0;text-transform:none;letter-spacing:0;white-space:nowrap;font:700 28px/1 Caveat,cursive;color:#E2453C}.mcol h4 small{font:600 11px Inter,sans-serif;color:#fff;background:#E2453C;border-radius:99px;padding:2px 7px;vertical-align:middle}
 .mslot{position:relative;display:block;padding:7px 10px 4px;border:1.5px solid #E6DFD3;border-radius:14px;background:#FFFDF6}
@@ -356,6 +364,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
     <div class="field"><label for="aSearch">Ingredientes</label><input type="text" id="aSearch" placeholder="Busca: huevo, harina…" autocomplete="off" enterkeyhint="done"><div class="sug" id="aSug"></div><div class="pick" id="aChosen"></div></div>
     <div class="row" style="gap:12px"><div class="field" style="flex:1"><label for="aTime">Tiempo</label><input type="text" id="aTime" placeholder="20 min" autocomplete="off"></div><div class="field" style="flex:1"><label for="aServ">Raciones</label><input type="text" inputmode="numeric" id="aServ" placeholder="2" autocomplete="off"></div></div>
     <div class="field"><label for="aSteps">Paso a paso (uno por línea)</label><textarea id="aSteps" rows="4" placeholder="Bate los huevos&#10;Cuájalos en la sartén"></textarea></div>
+    <div class="field"><span>¿Para cuándo?</span><div class="mealpick" id="aMeal"><button type="button" data-meal="desayuno" aria-pressed="false">Desayuno</button><button type="button" data-meal="comida" aria-pressed="false">Comida</button><button type="button" data-meal="merienda" aria-pressed="false">Merienda</button><button type="button" data-meal="cena" aria-pressed="false">Cena</button></div></div>
     <div class="field"><span>Imán</span><div class="pick" id="aMag"></div></div>
     <p id="err" role="alert"></p>
     <div class="row"><button class="btn dark" type="submit" id="aSubmit">Pegar en la nevera</button></div>
@@ -626,6 +635,7 @@ let RECIPES=[
   steps:['Pon el queso entre dos rebanadas.','Unta mantequilla por fuera.','Dóralo en la sartén por los dos lados.']}];
 ITEMS.forEach(it=>{it.expDate=plus(it.exp)});
 try{const s=JSON.parse(localStorage.getItem('acomer-nevera-v3')||localStorage.getItem('acomer-nevera-v2')||'null');if(s){ITEMS.forEach(it=>{const v=s.items&&s.items[it.id];if(v){if(Number.isFinite(v.q))it.qty=v.q;if(typeof v.e==='string')it.expDate=v.e}});if(Array.isArray(s.recipes)&&s.v===3)RECIPES=s.recipes}}catch(e){}
+const MEALDEF={r1:['desayuno','cena'],r2:['comida'],r3:['comida','cena'],r4:['comida'],r5:['cena'],r6:['comida','cena'],r7:['desayuno','merienda'],r8:['merienda'],r9:['comida','cena'],r10:['merienda','cena']};RECIPES.forEach(r=>{if(!Array.isArray(r.meals))r.meals=MEALDEF[r.id]||[]});
 const save=()=>{try{localStorage.setItem('acomer-nevera-v3',JSON.stringify({v:3,items:Object.fromEntries(ITEMS.map(i=>[i.id,{q:i.qty,e:i.expDate}])),recipes:RECIPES.map(({_img,...x})=>x)}))}catch(e){}};
 const needOf=(r,id)=>{const it=BYID[id],a=(r.amt||{})[id];if(!it||!a)return 1;const m=/^(\d+)\s+(\S+)/.exec(a);if(!m)return 1;const w=m[2].toLowerCase(),ok=[it.one,it.many].some(x=>x.split(' ')[0].toLowerCase()===w);return ok?+m[1]:1};
 const short=(r,id)=>{const it=BYID[id];if(!it)return 0;return Math.max(0,needOf(r,id)-it.qty)};
@@ -735,6 +745,33 @@ function card(cut,h,shared){const w=h*cut.w/cut.h,geo=new THREE.PlaneGeometry(w,
   f.position.y=h/2;b.position.set(Math.min(.004,h*.035),h/2-Math.min(.005,h*.04),-.006);f.castShadow=true;f.receiveShadow=true;b.receiveShadow=true;f.customDepthMaterial=m.d;
   g.add(b,f);g.userData.front=f;return{g,m,w}}
 
+let PROF={name:'',col:'#7FC3EA',no:[],mas:[]};try{const p=JSON.parse(localStorage.getItem('acomer-perfil')||'null');if(p)PROF={...PROF,...p}}catch(e){}
+const saveProf=()=>{try{localStorage.setItem('acomer-perfil',JSON.stringify(PROF))}catch(e){}};
+const PCOLS=['#7FC3EA','#F2A7B8','#FFC233','#3FA35B','#9B6BE0','#F2782E'];
+const SYN={pescado:['merluza','atun','salmon','pescado','bacalao'],carne:['pollo','jamon','ternera','cerdo','carne','pavo'],legumbres:['garbanzos','lentejas','alubias','hummus'],lacteos:['leche','yogur','queso','nata','mantequilla'],verdura:['espinacas','zanahoria','pimiento','champinon','verdura','guisantes','calabacin','tomate','crema de'],picante:['curry','picante','guindilla'],huevo:['huevo','tortilla','revuelto'],fruta:['manzana','platano','naranja','fruta','compota','aguacate'],dulce:['bizcocho','galletas','crepes','miel','compota']};
+const recTxt=r=>norm([r.name,...(r.ing||[]).map(i=>BYID[i]?BYID[i].title+' '+BYID[i].one:i),...(r.extra||[]),...(r.pantry||[])].join(' '));
+const tagHit=(r,t)=>{const n=norm(t);if(n==='rapido')return parseInt(r.mins)>0&&parseInt(r.mins)<=15;const w=SYN[n]||[n,n.replace(/e?s$/,'')];const tx=recTxt(r);return w.some(x=>x.length>2&&tx.includes(norm(x)))};
+const disliked=r=>PROF.no.some(t=>tagHit(r,t)),likes=r=>PROF.mas.filter(t=>tagHit(r,t)).length;
+function avatarCanvas(){const c=cv(256,320),g=c.getContext('2d');g.fillStyle=PROF.col;g.fillRect(0,0,256,320);g.fillStyle='rgba(255,255,255,.82)';g.beginPath();g.arc(128,130,52,0,7);g.fill();g.beginPath();g.ellipse(128,330,96,104,0,Math.PI,0);g.fill();return c}
+let FRAME=null;function buildFrame(){const g=new THREE.Group();g.position.set(1.0,1.8325,-.33);g.rotation.set(-.13,-.12,0);scene.add(g);
+  const fm=toon('#FFFDF6'),W=.13,H=.16,T=.012;[[W,T,0,H-T/2],[W,T,0,T/2],[T,H,-W/2+T/2,H/2],[T,H,W/2-T/2,H/2]].forEach(([w,h,x,y])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.014),fm);m.position.set(x,y,0);m.castShadow=true;g.add(m)});
+  const back=new THREE.Mesh(new THREE.BoxGeometry(W,H,.006),toon('#C9A27A'));back.position.set(0,H/2,-.006);g.add(back);
+  const pm=new THREE.MeshBasicMaterial({map:texOf(avatarCanvas())});const ph=new THREE.Mesh(new THREE.PlaneGeometry(W-2*T,H-2*T),pm);ph.position.set(0,H/2,.0);g.add(ph);g.userData.ph=ph;
+  const hb=new THREE.Mesh(new THREE.BoxGeometry(.16,.2,.08),mugHitM);hb.position.y=H/2;hb.userData={prof:1};g.add(hb);g.userData.hit=hb;g.userData.t=-1;FRAME=g;return g}
+const updFrame=()=>{if(!FRAME)return;const m=FRAME.userData.ph.material;if(m.map)m.map.dispose();m.map=texOf(avatarCanvas());m.needsUpdate=true};
+const NOSUG=['pescado','picante','champiñones','legumbres','lácteos','carne','huevo'],MASUG=['verdura','legumbres','pescado','rápido','pasta','arroz','fruta'];
+function profHTML(){const chips=(k,sug)=>`<div class="ptags">${PROF[k].map((t,i)=>`<span class="ptag">${esc(t)}<button type="button" data-pdel="${k}:${i}" aria-label="Quitar ${esc(t)}">×</button></span>`).join('')}</div><form class="paddf" data-padd="${k}"><input maxlength="30" placeholder="Escribe y pulsa intro…" aria-label="${k==='no'?'No me gusta':'Quiero más'}" autocomplete="off" enterkeyhint="done"></form><div class="psug">${sug.filter(s=>!PROF[k].some(t=>norm(t)===norm(s))).map(s=>`<button type="button" data-psug="${k}" data-v="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`;
+  return`<div class="phead"><img class="pav" alt="" src="${avatarCanvas().toDataURL()}"><div class="pcol">${PCOLS.map(c=>`<button type="button" data-pc="${c}" aria-label="Color" aria-pressed="${c===PROF.col}" style="background:${c}"></button>`).join('')}</div></div>
+  <label class="plab">Tu nombre<input class="pin" id="pName" maxlength="30" value="${esc(PROF.name)}" placeholder="¿Cómo te llamas?" autocomplete="off"></label>
+  <div class="plab">No me gusta<small>No te lo propondré en el menú</small></div>${chips('no',NOSUG)}
+  <div class="plab">Quiero más de esto<small>Saldrá más a menudo</small></div>${chips('mas',MASUG)}
+  <button type="button" class="prow" id="pFr">Letras de la nevera<span>${esc(NAME)} ›</span></button>`}
+function openProfile(){closeAll();$('ppTitle').textContent='Perfil';$('ppDone').parentNode.hidden=true;$('ppBody').innerHTML=profHTML();setView('prof');$('pp').classList.add('pprof');$('pp').scrollTop=0}
+const reProf=()=>{const y=$('pp').scrollTop;$('ppBody').innerHTML=profHTML();$('pp').scrollTop=y};
+$('ppBody').addEventListener('click',e=>{if(S.view!=='prof')return;const c=e.target.closest('[data-pc]'),d=e.target.closest('[data-pdel]'),s=e.target.closest('[data-psug]');
+  if(c){PROF.col=c.dataset.pc;saveProf();updFrame();reProf()}else if(d){const[k,i]=d.dataset.pdel.split(':');PROF[k].splice(+i,1);saveProf();reProf()}else if(s){const k=s.dataset.psug,v=s.dataset.v,o=k==='no'?'mas':'no';PROF[o]=PROF[o].filter(t=>norm(t)!==norm(v));PROF[k].push(v);saveProf();reProf()}else if(e.target.closest('#pFr'))openName()});
+$('ppBody').addEventListener('submit',e=>{if(S.view!=='prof')return;const f=e.target.closest('[data-padd]');if(!f)return;e.preventDefault();const k=f.dataset.padd,v=f.querySelector('input').value.trim();if(!v)return;const o=k==='no'?'mas':'no';PROF[o]=PROF[o].filter(t=>norm(t)!==norm(v));if(!PROF[k].some(t=>norm(t)===norm(v)))PROF[k].push(v);saveProf();reProf();const inp=document.querySelector(`[data-padd="${k}"] input`);try{inp&&inp.focus()}catch(err){}});
+$('ppBody').addEventListener('input',e=>{if(S.view==='prof'&&e.target.id==='pName'){PROF.name=e.target.value.trim();saveProf()}});
 let FLOOR=null,PLANT=null;const CABS=[],MUGS=[],LOWO=[],DOBJ=[],DRAWERS=[],DRWK=['cubiertos','utensilios','trapos','cubiertos2','madera','rollos','trapos2','bolsas','tuppers'];const mugHitM=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
 function mugTex(kind,col){const c=cv(512,128),g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,512,128);const ink='#2B2B33';
   if(kind==='dots'){g.fillStyle='#FFFFFF';for(let y=14;y<128;y+=28)for(let x=(y/28%2)*14+8;x<512;x+=28){g.beginPath();g.arc(x,y,6,0,7);g.fill()}}
@@ -754,12 +791,12 @@ function buildPlant(){const g=new THREE.Group();g.position.set(1.5,1.8325,-.31);
   [[-.03,.05,9],[.025,.07,12],[.045,.02,7],[-.045,.03,10]].forEach(([x0,z0,n])=>{for(let k=0;k<n;k++){const t=k/n;const y=.08-k*.032,z=z0+Math.min(.09,k*.03),x=x0+Math.sin(k*.9)*.012;leaf(x,y,z,1-t*.35,.9);if(k%2)leaf(x+.012,y-.012,z+.004,.8,1.1)}
     const st=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0025,n*.032,5),lg[1]);st.position.set(x0,.08-n*.016,z0+.06);g.add(st);g.userData.leaves.push({m:st,x:x0,y:.08-n*.016,z:z0+.06})});
   const hb=new THREE.Mesh(new THREE.BoxGeometry(.16,.4,.2),mugHitM);hb.position.y=-.05;hb.userData={plant:1};g.add(hb);g.userData.hit=hb;g.userData.t=-1;PLANT=g;return g}
-function buildMugShelf(B,wood){buildPlant();const shelfMat=toon('#C9A27A');[1.5,1.82].forEach(y=>{B(1.05,.025,.18,shelfMat,1.12,y,-.33);B(.02,.05,.1,shelfMat,.62,y-.035,-.37);B(.02,.05,.1,shelfMat,1.62,y-.035,-.37)});
+function buildMugShelf(B,wood){buildPlant();buildFrame();const shelfMat=toon('#C9A27A');[1.5,1.82].forEach(y=>{B(1.05,.025,.18,shelfMat,1.12,y,-.33);B(.02,.05,.1,shelfMat,.62,y-.035,-.37);B(.02,.05,.1,shelfMat,1.62,y-.035,-.37)});
   const M=[['smile','#FFC233'],['dots','#2F6FD6'],['cat','#F2A7B8'],['stripes','#E8434F'],['heart','#FFFFFF'],['text','#3FA35B'],['flower','#9B6BE0'],['dots','#F2782E'],['smile','#7FC3EA']];
   const lathe=(pts,mat)=>{const g=new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),32,Math.PI*.5);const m=new THREE.Mesh(g,mat);m.castShadow=true;return m};
   const SH=[{n:'clasica',p:[[.042,0],[.042,.1]],hd:1},{n:'alta',p:[[.033,0],[.034,.135]],hd:1},{n:'cappu',p:[[.03,0],[.045,.03],[.056,.075]],hd:1,sau:1},{n:'barril',p:[[.036,0],[.046,.045],[.038,.095]],hd:1},
     {n:'espresso',p:[[.026,0],[.03,.055]],hd:2,sau:1},{n:'conica',p:[[.03,0],[.05,.105]],hd:1},{n:'gato',p:[[.044,0],[.044,.09]],hd:1,cat:1},{n:'vaso',p:[[.032,0],[.038,.11]],glass:1},{n:'tacita',p:[[.022,0],[.04,.025],[.05,.06]],hd:2,sau:1}];
-  M.forEach(([k,col],i)=>{if(i===8||i===7)return;const row=i<5?0:1,n=row?4:5,j=row?i-5:i,x=.7+j*(row?.24:.2)+(row?.06:0),y=(row?1.82:1.5)+.0125,g=new THREE.Group();g.position.set(x,y,-.31);g.rotation.y=-.5+((i*37)%9)/9*.4;scene.add(g);g.scale.setScalar(1.35);{const hb=new THREE.Mesh(new THREE.BoxGeometry(.11,.15,.11),mugHitM);hb.position.y=.07;hb.userData={mug:MUGS.length};g.add(hb);g.userData.hit=hb;g.userData.base=[g.position.y,g.rotation.z];g.userData.t=-1;MUGS.push(g)}
+  M.forEach(([k,col],i)=>{if(i===8||i===7||i===6)return;const row=i<5?0:1,n=row?4:5,j=row?i-5:i,x=.7+j*(row?.24:.2)+(row?.06:0),y=(row?1.82:1.5)+.0125,g=new THREE.Group();g.position.set(x,y,-.31);g.rotation.y=-.5+((i*37)%9)/9*.4;scene.add(g);g.scale.setScalar(1.35);{const hb=new THREE.Mesh(new THREE.BoxGeometry(.11,.15,.11),mugHitM);hb.position.y=.07;hb.userData={mug:MUGS.length};g.add(hb);g.userData.hit=hb;g.userData.base=[g.position.y,g.rotation.z];g.userData.t=-1;MUGS.push(g)}
     const sh=SH[i%SH.length],rim=toon(col),inside=toon('#5A3A2A'),pts=sh.p,h=pts[pts.length-1][1],rt=pts[pts.length-1][0];let y0=0;
     if(sh.sau){const sc=new THREE.Mesh(new THREE.CylinderGeometry(rt*1.45,rt*1.1,.008,28),toon('#FFFFFF'));sc.position.y=.004;sc.castShadow=true;g.add(sc);const sr=new THREE.Mesh(new THREE.TorusGeometry(rt*1.3,.003,6,28),rim);sr.rotation.x=Math.PI/2;sr.position.y=.009;g.add(sr);y0=.008}
     if(sh.glass){const gm=new THREE.MeshToonMaterial({color:'#DDEFF6',transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});const b=lathe(pts,gm);b.castShadow=false;g.add(b);
@@ -1131,7 +1168,7 @@ addEventListener('resize',resize);resize();
 /* ---------- interacción ---------- */
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
-const extraPick=()=>{const a=[clock.userData.hit,PLANT.userData.hit,...DRAWERS.flatMap(d=>d.g.children.filter(m=>m.userData&&m.userData.drawer!==undefined)),FLOOR,...MUGS.map(m=>m.userData.hit),...(lowG.visible?LOWO.map(m=>m.userData.hit):[]),handle.children[3],sw.userData.hit,...CABS.flatMap(c=>[c.dm,c.kn]),sink.userData.hit,book.userData.hit,door.userData.slab,door.children[1]];door.children[1].userData={door:1};crisper.traverse(o=>{if(o.userData.crisper)a.push(o)});fzs.forEach(f=>f.g.traverse(o=>{if(o.userData.fz!==undefined)a.push(o)}));return a};
+const extraPick=()=>{const a=[clock.userData.hit,PLANT.userData.hit,FRAME.userData.hit,...DRAWERS.flatMap(d=>d.g.children.filter(m=>m.userData&&m.userData.drawer!==undefined)),FLOOR,...MUGS.map(m=>m.userData.hit),...(lowG.visible?LOWO.map(m=>m.userData.hit):[]),handle.children[3],sw.userData.hit,...CABS.flatMap(c=>[c.dm,c.kn]),sink.userData.hit,book.userData.hit,door.userData.slab,door.children[1]];door.children[1].userData={door:1};crisper.traverse(o=>{if(o.userData.crisper)a.push(o)});fzs.forEach(f=>f.g.traverse(o=>{if(o.userData.fz!==undefined)a.push(o)}));return a};
 let EXTRA=[];
 function pickHit(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);return ray.intersectObjects([...EXTRA,...(lowG.visible?LOWO.map(o=>o.userData.hit):[]),...(S.drw>=0&&DRAWERS[S.drw]?[DRAWERS[S.drw].tray.userData.hit]:[]),...pickables],false).find(h=>vis(h.object))}
 function pick(x,y){const h=pickHit(x,y);return h&&h.object.userData}
@@ -1155,6 +1192,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   if(S.clockZ&&!d.clock){S.clockZ=0;return}
   if(d.floor){closeAll();return}
   if(d.plant){PLANT.userData.t=0;return}
+  if(d.prof){openProfile();return}
   if(d.drawer!==undefined){S.drw===d.drawer?closeAll():openDrawer(d.drawer)}
   else if(d.clock){if(S.clockZ)S.clockZ=0;else{closeAll();S.clockZ=1}}
   else if(d.light){toggleLight()}
@@ -1176,7 +1214,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   else if(d.toast)toast(d.toast)});
 
 function setView(v){S.view=v;for(const[id,name]of[['vList','list'],['vItem','item'],['vAdd','add']])$(id).hidden=v!==name;
-  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');document.body.classList.toggle('addm',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food'].includes(v);if(v!=='name')$('pp').classList.remove('pmini');if(v!=='menu')$('pp').classList.remove('pmenu');$('bd').hidden=v!=='book';
+  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');document.body.classList.toggle('addm',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food','prof'].includes(v);if(v!=='name')$('pp').classList.remove('pmini');if(v!=='prof')$('pp').classList.remove('pprof');if(v!=='menu')$('pp').classList.remove('pmenu');$('bd').hidden=v!=='book';
   
   $('hint').textContent=v==='none'?'toca el tirador o un cajón':v==='list'?'toca un alimento':v==='item'?'ajusta lo que tienes':v==='add'?'tu receta irá a la puerta':'tu receta en la nevera'}
 function openCab(i){const c0=CABS[i];if(!c0)return;const sink=c0.low&&c0.side>0&&c0.n<2;if(sink){const pj2=CABS.findIndex(o=>o.low&&o.side>0&&o.n===(c0.n^1));const other=CABS[pj2];if(c0.to){c0.to=0;if(!other.to){closeAll()}return}const keep=other.to;closeAll();c0.to=1;if(keep)other.to=1;c0.mid=other.mid=(c0.cx+other.cx)/2;S.cab=CABS.indexOf(c0);pantryG.visible=false;fillLow(c0);lowG.position.set(c0.mid,.1,-.1);lowG.visible=true;return}
@@ -1209,7 +1247,7 @@ const DISHES={};const dishURL=r=>{if(r.photo)return r.photo;const k=r.id+'|'+r.n
 const WHERE={bowl:'en el frutero',spice:'en el especiero',pantry:'en la despensa',fridge:'en la nevera',crisper:'en el cajón de la verdura',door:'en la puerta',fz0:'en el congelador',fz1:'en el congelador'};
 const ICONS={};const iconOf=id=>{const it=BYID[id];if(!it)return'';if(!ICONS[id])ICONS[id]=cutout(it.spiceCol?ART.spice(it.spiceCol,it.one):ART[it.art](),6).f.toDataURL();return ICONS[id]};
 const CHECK='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function showRecipe(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;S.rec=id;S.sel=null;updSlots();
+function showRecipe(id){const r=RECOF(id);if(!r)return;S.rec=id;S.sel=null;updSlots();
   if(r.fridge&&recObjs.has(id)&&recObjs.get(id).parent===door){S.door=0;S.cr=0;fzs.forEach(f=>f.to=0)}
   $('rcTitle').textContent=r.name;$('rcDish').src=dishURL(r);$('rcDish').classList.toggle('photo',!!r.photo);document.querySelector('.dishpick').title=r.photo?'Cambiar foto':'Añadir foto';const m=missing(r);
   const IC={t:'<path d="M8 4.5V8l2.3 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>',
@@ -1220,7 +1258,7 @@ function showRecipe(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;S.rec=id
     web:'<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12" fill="none" stroke="currentColor" stroke-width="1.3"/>',
     book:'<path d="M3 2.5h7.5a2 2 0 012 2v9H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 11.5a2 2 0 012-2h7.5" fill="none" stroke="currentColor" stroke-width="1.4"/>'};
   const ic=k=>`<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`,src=r.source||'',sk=/instagram/i.test(src)?'ig':/tiktok/i.test(src)?'tt':/youtube/i.test(src)?'yt':/receta|siempre|mía|mias/i.test(src)?'book':'web';
-  $('rcPills').innerHTML=[r.mins?`<span>${ic('t')}${esc(r.mins)}</span>`:'',r.serv?`<span>${ic('s')}${esc(r.serv)} ${Number(r.serv)===1?'ración':'raciones'}</span>`:'',r.url?`<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener">${ic(sk)}Ver en ${esc(r.source==='blog'?(r.handle||'la web'):r.source)}</a>`:r.source?`<span>${ic(sk)}${esc(r.source==='blog'?(r.handle||'blog'):r.source)}</span>`:'',m.length?`<span class="miss">te falta: ${esc(m.join(', '))}</span>`:'<span class="ok">tienes todo</span>'].join('');
+  $('rcPills').innerHTML=[r.mins?`<span>${ic('t')}${esc(r.mins)}</span>`:'',r.serv?`<span>${ic('s')}${esc(r.serv)} ${Number(r.serv)===1?'ración':'raciones'}</span>`:'',r.url?`<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener">${ic(sk)}Ver en ${esc(r.source==='blog'?(r.handle||'la web'):r.source)}</a>`:r.source?`<span>${ic(sk)}${esc(r.source==='blog'?(r.handle||'blog'):r.source)}</span>`:'',r.idea?'<span>idea de a comer</span>':'',(r.meals&&r.meals.length)?`<span>${esc(r.meals.join(' · '))}</span>`:'',m.length?`<span class="miss">te falta: ${esc(m.join(', '))}</span>`:'<span class="ok">tienes todo</span>'].join('');
   const amt=r.amt||{};
   $('rcIng').innerHTML=[...r.ing.map(i=>{const it=BYID[i];if(!it)return'';const f=short(r,i),ok=f===0;
       return`<li class="ing2${ok?'':' miss'}" aria-label="${esc((amt[i]||it.title)+(ok?', lo tienes':it.qty?', te faltan '+f:', se acabó'))}"><img alt="" src="${iconOf(i)}"><span class="nm">${esc(amt[i]||it.title)}</span><span class="st" aria-hidden="true">${ok?CHECK:it.qty?'faltan '+f:'falta'}</span></li>`}),
@@ -1228,7 +1266,7 @@ function showRecipe(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;S.rec=id
   $('rcPan').innerHTML=(r.pantry||[]).length?`<b>De la despensa:</b> ${esc(r.pantry.join(', '))}`:'';
   const st=(r.steps||[]).filter(Boolean);$('rcSteps').innerHTML=st.length?st.map(x=>`<li><span>${esc(x)}</span></li>`).join(''):'<li><span>Aún no has escrito los pasos.</span></li>';
   {const card=$('rc').querySelector('.rcard'),pp=PAPERS[hashStr(r.id+r.name)%PAPERS.length];card.style.backgroundColor=pp;card.style.borderTopColor='transparent'}
-  const can=r.fridge||RECIPES.filter(x=>x.fridge).length<SLOTS.length;$('rStick').textContent=r.fridge?'Quitar de la nevera':'Pegar en la nevera';$('rStick').disabled=!can;
+  const can=r.fridge||RECIPES.filter(x=>x.fridge).length<SLOTS.length;$('rStick').textContent=r.idea?'Guardar en mis recetas':r.fridge?'Quitar de la nevera':'Pegar en la nevera';$('rStick').disabled=!r.idea&&!can;$('rEdit').hidden=!!r.idea;
   setView('recipe');$('rc').scrollTop=0;setTimeout(()=>{try{$('rStick').focus({preventScroll:true})}catch(e){}},50)}
 $('rc').addEventListener('click',e=>{if(e.target===$('rc'))$('rBack').click()});
 $('rX').onclick=()=>$('rBack').click();
@@ -1239,14 +1277,66 @@ $('rcFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files
 
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.view==='recipe')$('rBack').click();else if(S.view==='book')closeAll();else if(['menu','shop','name','food'].includes(S.view))$('ppDone').click();else if(S.view==='ticket'){TK=null;closeAll()}});
 $('pp').addEventListener('click',e=>{if(e.target===$('pp'))$('ppX').click()});
-const recByName=t=>{const n=norm(t||'');return n?RECIPES.find(r=>norm(r.name)===n):null};
+const recByName=t=>{const n=norm(t||'');return n?(RECIPES.find(r=>norm(r.name)===n)||(typeof IDEAS!=='undefined'?IDEAS.find(r=>norm(r.name)===n):null)):null};
 const mlink=(t,i,k)=>`<button type="button" class="mlink" data-ml="${i}:${k}" aria-label="Ver la receta" ${recByName(t)?'':'hidden'}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3.5h5.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 0-1.5-1.5H3zM15 3.5H9.5A1.5 1.5 0 0 0 8 5" fill="none" stroke="#2F6FD6" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v9.5A1.5 1.5 0 0 1 11.5 13H15V3.5" fill="none" stroke="#2F6FD6" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`;
+const IDEAS=[
+ ['Macarrones con tomate y queso',['comida','cena'],['pasta','tomate','queso'],{queso:'queso rallado'},[],['sal'],['Cuece la pasta en agua con sal.','Calienta el tomate frito en una sartén.','Mezcla la pasta con el tomate y cubre con el queso.'],'20 min'],
+ ['Garbanzos salteados con espinacas',['comida','cena'],['garbanzos','espinacas','pimenton'],{},[],['1 diente de ajo','aceite'],['Escurre y lava los garbanzos.','Dora el ajo, añade las espinacas y deja que se ablanden.','Añade los garbanzos y el pimentón y saltea 3 minutos.'],'15 min'],
+ ['Pollo al curry con arroz',['comida'],['pollo','arroz','curry'],{},['nata'],['1 cebolla','aceite'],['Cuece el arroz.','Dora el pollo troceado con la cebolla.','Añade el curry y la nata y deja que espese 10 minutos.'],'30 min'],
+ ['Revuelto de champiñones y jamón',['cena'],['huevo','champis','jamon'],{huevo:'3 huevos'},[],['aceite','sal'],['Saltea los champiñones laminados.','Añade el jamón en tiras.','Echa los huevos batidos y remueve hasta que cuajen.'],'15 min'],
+ ['Tostadas de aguacate y huevo',['desayuno','cena'],['pan','aguacate','huevo'],{huevo:'2 huevos'},[],['sal','aceite'],['Tuesta el pan.','Aplasta el aguacate con sal y un chorrito de aceite.','Ponlo encima y corona con un huevo a la plancha.'],'10 min'],
+ ['Pimientos rellenos de arroz',['comida'],['pimiento','arroz','tomate'],{pimiento:'2 pimientos'},[],['1 cebolla','aceite'],['Cuece el arroz y mézclalo con tomate y cebolla pochada.','Rellena los pimientos.','Hornea 30 minutos a 190 ºC.'],'45 min'],
+ ['Ensalada de garbanzos',['comida','cena'],['garbanzos','pimiento'],{},['tomates'],['cebolla','aceite','vinagre'],['Escurre y lava los garbanzos.','Pica el pimiento, el tomate y la cebolla.','Mézclalo todo y aliña.'],'10 min'],
+ ['Crema de champiñones',['cena'],['champis','leche'],{},[],['1 cebolla','1 patata','aceite'],['Pocha la cebolla.','Añade los champiñones y la patata, cubre con agua y cuece 20 minutos.','Tritúralo con la leche.'],'30 min'],
+ ['Merluza al horno con patatas',['comida','cena'],['merluza','limon'],{merluza:'2 filetes de merluza'},['patatas'],['aceite','sal'],['Hornea las patatas en rodajas 20 minutos a 200 ºC.','Pon la merluza encima con un chorrito de limón.','Hornea 10 minutos más.'],'35 min'],
+ ['Pizza de pan',['cena'],['pan','tomate','queso','jamon'],{},[],['orégano'],['Abre el pan por la mitad.','Unta tomate y pon jamón y queso.','Gratina 8 minutos y espolvorea orégano.'],'15 min'],
+ ['Porridge de avena y plátano',['desayuno'],['leche','platano'],{},['copos de avena'],['canela'],['Calienta la leche con la avena 5 minutos.','Remueve hasta que espese.','Sirve con el plátano en rodajas y canela.'],'10 min'],
+ ['Batido de plátano',['desayuno','merienda'],['platano','leche'],{},[],[],['Trocea el plátano.','Tritúralo con un vaso de leche fría.'],'5 min'],
+ ['Yogur con fruta',['desayuno','merienda'],['yogur','manzana'],{},[],['canela'],['Trocea la fruta.','Ponla sobre el yogur con un poco de canela.'],'5 min'],
+ ['Pan con tomate y jamón',['desayuno','merienda','cena'],['pan','jamon'],{},['tomates'],['aceite','sal'],['Tuesta el pan.','Frota el tomate y aliña con aceite y sal.','Pon el jamón encima.'],'5 min'],
+ ['Lentejas con verduras',['comida'],['zanahoria','pimiento'],{zanahoria:'2 zanahorias'},['lentejas'],['1 cebolla','pimentón','aceite'],['Sofríe la cebolla, la zanahoria y el pimiento.','Añade las lentejas y cubre con agua.','Cuece 30 minutos con el pimentón.'],'40 min'],
+ ['Tortilla de patatas',['comida','cena'],['huevo'],{huevo:'5 huevos'},['patatas'],['1 cebolla','aceite','sal'],['Fríe las patatas y la cebolla a fuego lento.','Escúrrelas y mézclalas con los huevos batidos.','Cuaja la tortilla por los dos lados.'],'40 min'],
+ ['Pollo al limón',['comida','cena'],['pollo','limon'],{},[],['ajo','aceite','pimienta'],['Marca el pollo troceado en la sartén.','Añade el ajo y el zumo de limón.','Deja reducir 10 minutos.'],'25 min'],
+ ['Sopa de pollo con fideos',['cena'],['pollo','zanahoria'],{},['fideos'],['1 cebolla','sal'],['Cuece el pollo con la zanahoria y la cebolla 30 minutos.','Cuela el caldo y desmenuza el pollo.','Cuece los fideos en el caldo 5 minutos.'],'45 min'],
+ ['Galletas con leche',['merienda','desayuno'],['galletas','leche'],{},[],[],['Calienta la leche.','A mojar.'],'2 min'],
+ ['Hummus con palitos de zanahoria',['merienda','cena'],['garbanzos','limon','zanahoria'],{},[],['aceite','comino','sal'],['Tritura los garbanzos con limón, aceite y comino.','Corta la zanahoria en palitos.','A mojar.'],'10 min'],
+ ['Arroz a la cubana',['comida'],['arroz','huevo','tomate','platano'],{huevo:'2 huevos'},[],['aceite'],['Cuece el arroz.','Fríe los huevos y el plátano.','Sirve con el tomate caliente.'],'25 min'],
+ ['Pasta con atún',['comida','cena'],['pasta','tomate'],{},['atún'],['orégano'],['Cuece la pasta.','Mezcla el tomate con el atún escurrido.','Junta todo y añade orégano.'],'15 min'],
+ ['Crepes',['desayuno','merienda'],['huevo','leche','harina'],{huevo:'2 huevos'},[],['mantequilla','azúcar'],['Bate los huevos con la leche y la harina.','Haz los crepes en la sartén con un poco de mantequilla.','Rellénalos de lo que quieras.'],'20 min'],
+ ['Tostada con plátano y canela',['desayuno','merienda'],['pan','platano','canela'],{},[],['miel'],['Tuesta el pan.','Pon el plátano en rodajas.','Termina con canela y miel.'],'5 min']
+].map(([name,meals,ing,amt,extra,pantry,steps,mins],i)=>({id:'i'+(i+1),idea:1,name,meals,ing,amt,extra,pantry,steps,mins,serv:2,fridge:0}));
+const RECOF=id=>RECIPES.find(x=>x.id===id)||IDEAS.find(x=>x.id===id);
+function planWeek(all){const today=(new Date().getDay()+6)%7,order=[...Array(7)].map((_,j)=>(today+j)%7),KS=[[1,'comida'],[2,'cena'],[3,'desayuno'],[4,'merienda']];
+  const prev=MENU.map(r=>r.slice()),st={};ITEMS.forEach(it=>st[it.id]=it.qty);const buy=new Map(),used={};
+  const seen=new Set(),pool=[...RECIPES,...IDEAS].filter(r=>{const n=norm(r.name);if(seen.has(n))return false;seen.add(n);return(r.ing||[]).length||(r.extra||[]).length});
+  pool.forEach((r,ix)=>{const ex=[],ing=[...(r.ing||[])];(r.extra||[]).forEach(e=>{const n=norm(e),it=ITEMS.find(x=>norm(x.one).includes(n)||norm(x.title)===n);if(it){if(!ing.includes(it.id))ing.push(it.id)}else ex.push(e)});pool[ix]={...r,ing,extra:ex}});
+  MENU.forEach(r=>[1,2,3,4].forEach(k=>{const x=recByName(r[k]);if(x&&!all)used[x.id]=(used[x.id]||0)+1}));
+  const exB=e=>{const n=norm(e);return[...buy.keys()].some(k=>norm(k)===n)};
+  const cost=r=>{let c=0,u=0;(r.ing||[]).forEach(id=>{const it=BYID[id];if(!it){c+=1.2;return}const need=needOf(r,id);if(st[id]>=need){const d=left(it.expDate);if(d!==null&&d<=3)u+=4-Math.max(0,d);else u+=.4}else c+=buy.has(it.one)?.35:(it.mass||it.p==='spice'?1.1:1)});(r.extra||[]).forEach(e=>{if(!haveName(e))c+=exB(e)?.35:1});return c*4.2-u*1.6};
+  let n=0;for(const i of order)for(const[k,mk]of KS){if(!all&&(MENU[i][k]||'').trim())continue;const C=pool.filter(r=>(r.meals||[]).includes(mk)&&!disliked(r));if(!C.length)continue;
+    let best=null,bs=1e9;C.forEach(r=>{const s=cost(r)+(used[r.id]||0)*(k>2?2:3.2)-likes(r)*2.5+(r.idea?.6:0)+rnd()*1.2;if(s<bs){bs=s;best=r}});
+    (best.ing||[]).forEach(id=>{const it=BYID[id];if(!it)return;const need=needOf(best,id);if(st[id]<need){const k2=it.one;buy.set(k2,(buy.get(k2)||0)+(/^\d/.test((best.amt||{})[id]||'')?need-Math.max(0,st[id]):0));st[id]=Math.max(need,Math.ceil(it.max/2))}st[id]=Math.max(0,st[id]-need)});
+    (best.extra||[]).forEach(e=>{if(!haveName(e)&&!exB(e))buy.set(e,0)});
+    used[best.id]=(used[best.id]||0)+1;MENU[i][k]=best.name;n++}
+  const auto=new Set(ITEMS.filter(i=>!i.qty).map(i=>i.one.toLowerCase())),have=new Set(SHOP.manual.map(x=>x.t.toLowerCase()));const L=[];
+  buy.forEach((q,t)=>{const it=ITEMS.find(x=>x.one===t);const label=it&&!it.mass&&q>1?`${q} ${it.many}`:t;L.push(label);if(auto.has(t.toLowerCase())||have.has(label.toLowerCase())||have.has(t.toLowerCase()))return;SHOP.manual.push({t:label,done:false,why:'para el menú'})});
+  if(Array.isArray(SHOP.hide))SHOP.hide=SHOP.hide.filter(t=>!buy.has(t));
+  savePapers();noteHist();return{n,buy:L,prev}}
 const MDN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],MROWS=[['Desayuno',3],['Comida',1],['Merienda',4],['Cena',2]];
 function openMenu(){closeAll();$('ppTitle').textContent='Menú de la semana';MENU.forEach(r=>{while(r.length<5)r.push('')});if(!Object.keys(HIST).length)noteHist();
   const today=(new Date().getDay()+6)%7;
-  $('ppBody').innerHTML=`<div class="mgwrap" id="mgWrap">${MENU.map((r,i)=>`<section class="mcol${i===today?' today':''}" aria-label="${MDN[i]}"><h4>${MDN[i]}${i===today?' <small>hoy</small>':''}</h4>${MROWS.map(([lab,k])=>`<label class="mslot"><span>${lab}</span><textarea id="mg${i}-${k}" data-i="${i}" data-k="${k}" rows="2" maxlength="60" aria-label="${lab} del ${MDN[i].toLowerCase()}">${esc(r[k]||'')}</textarea>${mlink(r[k],i,k)}</label>`).join('')}</section>`).join('')}</div>`;
+  $('ppBody').innerHTML=`<div class="mgwrap" id="mgWrap">${MENU.map((r,i)=>`<section class="mcol${i===today?' today':''}" aria-label="${MDN[i]}"><h4>${MDN[i]}${i===today?' <small>hoy</small>':''}</h4>${MROWS.map(([lab,k])=>`<label class="mslot"><span>${lab}</span><textarea id="mg${i}-${k}" data-i="${i}" data-k="${k}" rows="2" maxlength="60" aria-label="${lab} del ${MDN[i].toLowerCase()}">${esc(r[k]||'')}</textarea>${mlink(r[k],i,k)}</label>`).join('')}</section>`).join('')}</div><div class="mplan" id="mPlan">${planBox()}</div>`;
   $('ppDone').textContent='Guardar';$('ppDone').parentNode.hidden=true;setView('menu');$('pp').classList.add('pmenu');$('pp').scrollTop=0;requestAnimationFrame(()=>{const w=$('mgWrap'),c=w&&w.children[today];if(c)w.scrollLeft+=c.getBoundingClientRect().left-w.getBoundingClientRect().left})}
-function showMSug(el){const q=norm(el.value||'').trim(),ok=new Set(RECIPES.filter(r=>!missing(r).length).map(r=>r.name));const names=[...RECIPES.map(r=>r.name),...Object.entries(HIST).sort((a,b)=>b[1]-a[1]).map(x=>x[0])];const seen=new Set(),L=[];
+function planBox(res){const empty=MENU.some(r=>[1,2,3,4].some(k=>!(r[k]||'').trim()));
+  if(res)return`<p class="mpres">${res.n?`Listo, ${res.n} ${res.n===1?'plato':'platos'}${res.buy.length?'. Tiras de lo que tienes y para completar compra:':', todo con lo que tienes.'}`:'No he encontrado nada que encaje.'}</p>${res.buy.length?`<ul class="mpbuy">${res.buy.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="mpnote">Ya está en Comprar.</p>`:''}<div class="mprow"><button class="mini" type="button" data-plan="again">Otra idea</button><button class="mini ghost" type="button" data-plan="undo">Deshacer</button></div>`;
+  return`<button class="btn dark mpgo" type="button" data-plan="${empty?'fill':'all'}"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l1.8 4.6L16.5 8l-4.7 1.6L10 14l-1.8-4.4L3.5 8l4.7-1.4z" fill="currentColor"/><path d="M16 13l.8 1.9 1.9.8-1.9.8L16 18.5l-.8-2-1.9-.8 1.9-.8z" fill="currentColor"/></svg>${empty?'Rellena lo que falta':'Organízame la semana'}</button><p class="mpnote">Con lo que tienes en la nevera, el congelador y la despensa, y comprando lo mínimo.</p>`}
+let PLANPREV=null;
+$('ppBody').addEventListener('click',e=>{if(S.view!=='menu')return;const b=e.target.closest('[data-plan]');if(!b)return;let m=b.dataset.plan;
+  if(m==='undo'){if(PLANPREV){MENU=PLANPREV.menu;SHOP.manual=PLANPREV.shop;savePapers();PLANPREV=null}openMenu();refreshMenu();return}
+  if(m==='again'&&PLANPREV){MENU=PLANPREV.menu.map(r=>r.slice());SHOP.manual=PLANPREV.shop.map(x=>({...x}));m=PLANPREV.mode}else PLANPREV={menu:MENU.map(r=>r.slice()),shop:SHOP.manual.map(x=>({...x})),mode:m};
+  if(m==='all'){const t=(new Date().getDay()+6)%7;[...Array(7)].forEach((_,j)=>{const i=(t+j)%7;[1,2,3,4].forEach(k=>MENU[i][k]='')})}
+  const res=planWeek(m==='all');const sl=$('mgWrap').scrollLeft;openMenu();$('mPlan').innerHTML=planBox(res);requestAnimationFrame(()=>{$('mgWrap').scrollLeft=sl});refreshMenu()});
+function showMSug(el){const q=norm(el.value||'').trim(),ok=new Set(RECIPES.filter(r=>!missing(r).length).map(r=>r.name)),mk={3:'desayuno',1:'comida',4:'merienda',2:'cena'}[+el.dataset.k],fit=r=>(disliked(r)?4:0)+((r.meals||[]).includes(mk)?0:1)-Math.min(1,likes(r))*.5;const names=[...[...RECIPES,...IDEAS.filter(x=>!RECIPES.some(r=>norm(r.name)===norm(x.name)))].sort((a,b)=>fit(a)-fit(b)||(ok.has(b.name)-ok.has(a.name))).map(r=>r.name),...Object.entries(HIST).sort((a,b)=>b[1]-a[1]).map(x=>x[0])];const seen=new Set(),L=[];
   for(const n of names){const k=n.toLowerCase();if(seen.has(k))continue;seen.add(k);if(q&&!norm(n).includes(q))continue;if(norm(n)===q)continue;L.push(n);if(L.length>=5)break}
   let d=document.getElementById('mDrop');if(d)d.remove();if(!L.length)return;d=document.createElement('div');d.id='mDrop';d.className='mdrop';d.setAttribute('role','listbox');
   d.innerHTML=L.map(n=>`<button type="button" role="option" data-sug="${esc(n)}">${ok.has(n)?'<i aria-hidden="true">✓</i>':''}${esc(n)}</button>`).join('');const r=el.closest('.mslot').getBoundingClientRect();d.style.left=r.left+'px';d.style.width=Math.max(r.width,200)+'px';const below=innerHeight-r.bottom>L.length*44+20;d.style.top=(below?r.bottom+4:Math.max(8,r.top-4-L.length*42-10))+'px';$('pp').appendChild(d);d.addEventListener('mousedown',e=>e.preventDefault());d.addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;el.value=b.dataset.sug;el.dispatchEvent(new Event('input',{bubbles:true}));noteHist();d.remove();el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),600)});const w=$('mgWrap');if(w)w.addEventListener('scroll',()=>d.remove(),{once:true})}
@@ -1323,7 +1413,7 @@ $('ppBody').addEventListener('click',e=>{if(S.view!=='shop')return;const tk=e.ta
 {const rcEl=$('rc').querySelector('.rcard');let ty=0;rcEl.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});rcEl.addEventListener('touchmove',e=>{const dy=e.touches[0].clientY-ty;if((rcEl.scrollTop<=0&&dy>0)||(rcEl.scrollTop+rcEl.clientHeight>=rcEl.scrollHeight-1&&dy<0))e.preventDefault()},{passive:false})}
 $('ppX').onclick=()=>{if(S.view==='ticket'){TK=null;closeAll();return}$('ppDone').click()};$('ppDone').onclick=()=>{if(S.view==='ticket'){if(TK)applyTicket();closeAll();$('ppDone').textContent='Guardar';return}if(S.view==='food'){closeAll();$('ppDone').textContent='Guardar';return}if(S.view==='shop'&&$('shopIn')&&$('shopIn').value.trim()){SHOP.manual.push({t:$('shopIn').value.trim(),done:false});savePapers()}if(S.view==='menu')refreshMenu();else if(S.view==='name'){const v=($('nameIn').value||'').trim().slice(0,9);if(v){NAME=v;try{localStorage.setItem('acomer-nombre',v)}catch(e){}placeName()}}else refreshList();closeAll()};
 $('rBack').onclick=()=>{S.rec=null;if(S.fromBook){S.fromBook=0;openBook();return}if(S.fromMenu){S.fromMenu=0;openMenu();return}(S.door||fzs.some(f=>f.to))?showList():closeAll()};
-$('rStick').onclick=()=>{const r=RECIPES.find(x=>x.id===S.rec);if(!r)return;r.fridge=r.fridge?0:1;if(r.fridge){RECIPES=[r,...RECIPES.filter(x=>x!==r)]}placeRecipes(r.fridge?r.id:null);save();refreshList();toast(r.fridge?'Pegada en la nevera':'La has quitado de la nevera');showRecipe(r.id)};
+$('rStick').onclick=()=>{const ix=IDEAS.find(x=>x.id===S.rec);if(ix){const{idea,...c}=ix;const nr={...JSON.parse(JSON.stringify(c)),id:'u'+Date.now()};RECIPES=[...RECIPES,nr];save();refreshList();toast('Guardada en tus recetas');showRecipe(nr.id);return}const r=RECIPES.find(x=>x.id===S.rec);if(!r)return;r.fridge=r.fridge?0:1;if(r.fridge){RECIPES=[r,...RECIPES.filter(x=>x!==r)]}placeRecipes(r.fridge?r.id:null);save();refreshList();toast(r.fridge?'Pegada en la nevera':'La has quitado de la nevera');showRecipe(r.id)};
 /* añadir receta */
 let aIng=new Set(),aEx=[],aMag='gato';
 const urlIn=t=>{const m=String(t||'').match(/https?:\/\/[^\s"'<>]+/);return m?m[0].replace(/[),.]+$/,''):''};
@@ -1345,10 +1435,12 @@ $('aChosen').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');
 let aEdit=null;
 function magPick(){if($('aMag').children.length)return;$('aMag').innerHTML=Object.entries(MAGS).map(([k,m])=>`<button class="shape" type="button" data-m="${k}" aria-pressed="${k===aMag}" aria-label="Imán de ${m.name.toLowerCase()}"><img alt="" src="${magURL(k)}"></button>`).join('')}
 function openAdd(id){const pre=id&&typeof id==='object'?id:null;const r=typeof id==='string'&&RECIPES.find(x=>x.id===id);aEdit=r?r.id:null;closeAll();aIng=new Set(r?r.ing:[]);aEx=r?[...(r.extra||[])]:[];$('aName').value=r?r.name:'';$('aUrl').value=r?r.url||'':'';$('aSearch').value='';renderSug();renderChosen();if(pre){$('aUrl').value=pre.url||'';$('aName').value=pre.name||''}updSrc();$('aTime').value=r?r.mins||'':'';$('aServ').value=r?r.serv||'':'';$('aSteps').value=r?(r.steps||[]).join('\n'):'';$('err').textContent='';
-  $('aHead').textContent=r?'Editar receta':'Nueva receta';$('aSubmit').textContent=r?'Guardar cambios':'Pegar en la nevera';$('aDel').hidden=!r;$('aDel').textContent='Borrar receta';delArm=0;
+  $('aHead').textContent=r?'Editar receta':'Nueva receta';{const ms=r&&r.meals||[];document.querySelectorAll('#aMeal button').forEach(b=>b.setAttribute('aria-pressed',String(ms.includes(b.dataset.meal))))}$('aSubmit').textContent=r?'Guardar cambios':'Pegar en la nevera';$('aDel').hidden=!r;$('aDel').textContent='Borrar receta';delArm=0;
   if(r&&MAGS[r.mag]){aMag=r.mag;[...$('aMag').children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.m===aMag)))}
   setView('add');setTimeout(()=>{try{$('aName').focus({preventScroll:true})}catch(e){}},350)}
 document.querySelector('[data-add]').onclick=()=>openAdd();
+document.getElementById('aMeal').addEventListener('click',e=>{const b=e.target.closest('[data-meal]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))});
+const aMeals=()=>[...document.querySelectorAll('#aMeal button[aria-pressed=true]')].map(b=>b.dataset.meal);
 let delArm=0;$('aDel').onclick=()=>{if(!aEdit)return;if(!delArm){delArm=1;$('aDel').textContent='¿Seguro? Toca otra vez para borrarla';return}
   RECIPES=RECIPES.filter(x=>x.id!==aEdit);aEdit=null;save();placeRecipes();refreshList();closeAll();toast('Receta borrada')};
 $('rEdit').onclick=()=>{if(S.rec)openAdd(S.rec)};$('aCancel').onclick=()=>{if(aEdit){const id=aEdit;aEdit=null;showRecipe(id)}else closeAll()};
@@ -1356,9 +1448,9 @@ $('vAdd').addEventListener('submit',e=>{e.preventDefault();const name=$('aName')
   if(!name){$('err').textContent='Ponle un nombre a la receta.';$('aName').focus();return}
   const extra=aEx.slice(0,8);
   if(!aIng.size&&!extra.length){$('err').textContent='Elige al menos un ingrediente.';return}
-  if(aEdit){const r=RECIPES.find(x=>x.id===aEdit);if(r){Object.assign(r,{name,ing:[...aIng],extra,mins:$('aTime').value.trim().slice(0,20),serv:$('aServ').value.trim().slice(0,3),steps:$('aSteps').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12),mag:aMag});recCuts.delete(r.id);save();placeRecipes(r.id);refreshList();const id=r.id;aEdit=null;toast('Cambios guardados');showRecipe(id);return}}
+  if(aEdit){const r=RECIPES.find(x=>x.id===aEdit);if(r){Object.assign(r,{name,ing:[...aIng],extra,mins:$('aTime').value.trim().slice(0,20),serv:$('aServ').value.trim().slice(0,3),steps:$('aSteps').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12),mag:aMag,meals:aMeals()});recCuts.delete(r.id);save();placeRecipes(r.id);refreshList();const id=r.id;aEdit=null;toast('Cambios guardados');showRecipe(id);return}}
   const full=RECIPES.filter(x=>x.fridge).length>=SLOTS.length;
-  const link=urlIn($('aUrl').value);const hs=link?srcOf(link):'';const r={id:'u'+Date.now(),url:link,source:hs&&!/\./.test(hs)?hs:(hs?'blog':''),handle:hs&&/\./.test(hs)?hs:'',name,ing:[...aIng],extra,pantry:[],amt:{},mins:$('aTime').value.trim().slice(0,20),serv:$('aServ').value.trim().slice(0,3),steps:$('aSteps').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12),mag:aMag,fridge:full?0:1};RECIPES=[r,...RECIPES];save();placeRecipes(r.id);refreshList();
+  const link=urlIn($('aUrl').value);const hs=link?srcOf(link):'';const r={id:'u'+Date.now(),url:link,source:hs&&!/\./.test(hs)?hs:(hs?'blog':''),handle:hs&&/\./.test(hs)?hs:'',name,ing:[...aIng],extra,pantry:[],amt:{},mins:$('aTime').value.trim().slice(0,20),serv:$('aServ').value.trim().slice(0,3),steps:$('aSteps').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12),mag:aMag,meals:aMeals(),fridge:full?0:1};RECIPES=[r,...RECIPES];save();placeRecipes(r.id);refreshList();
   toast(full?'Guardada. La nevera está llena de imanes: quita una para pegarla.':`Pegada con un imán de ${MAGS[aMag].name.toLowerCase()}`);showRecipe(r.id)});
 
 /* ---------- añadir: ticket y a mano ---------- */

@@ -246,6 +246,16 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .paper .day{border-bottom:0}
 #ppBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-right:-10px;padding-right:10px}
 #pp{align-items:stretch}
+#pp.mini{align-items:center}
+#pp.mini .rcard.paper{height:auto;max-width:320px;padding:22px 20px 18px;border-radius:22px;background:#FFFDF6;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+#pp.mini .rcard.paper::before{display:none}
+#pp.mini #ppTitle{font:700 22px/1.2 Fredoka,sans-serif;padding-right:44px}
+#pp.mini #ppBody{overflow:visible;margin:0;padding:0}
+#pp.mini .ppfoot{display:none}
+.nprev{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:58px;margin:14px 0 10px}
+.nprev b{font:700 44px/1.2 Fredoka,sans-serif;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,0 4px 4px rgba(0,0,0,.18)}
+.nin{width:100%;min-height:46px;padding:0 14px;border:1.5px solid #E1DACE;border-radius:14px;background:#fff;font:600 18px Inter,sans-serif;color:#2B2B33;text-align:center}
+.nin:focus{outline:2px solid #2F6FD6;outline-offset:1px}
 .mweek .mday h4{margin:0;text-transform:none;letter-spacing:0;height:40px;line-height:46px;font:700 26px/46px Caveat,cursive;color:#E2453C}
 .mweek .mrow{height:40px;gap:8px}.mweek .mi{flex:none}.mweek .hand{font-size:21px;height:40px;min-height:40px;line-height:40px;padding:0 2px;border-bottom:0;text-overflow:ellipsis}.mweek .hand::placeholder{color:#C9C2B6}
 .mweek .mlink{width:32px;height:32px}
@@ -1042,7 +1052,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   else if(d.toast)toast(d.toast)});
 
 function setView(v){S.view=v;for(const[id,name]of[['vList','list'],['vItem','item'],['vAdd','add']])$(id).hidden=v!==name;
-  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food'].includes(v);$('bd').hidden=v!=='book';
+  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food'].includes(v);if(v!=='name')$('pp').classList.remove('mini');$('bd').hidden=v!=='book';
   
   $('hint').textContent=v==='none'?'toca el tirador o un cajón':v==='list'?'toca un alimento':v==='item'?'ajusta lo que tienes':v==='add'?'tu receta irá a la puerta':'tu receta en la nevera'}
 function openCab(i){CABS.forEach((c,k)=>c.to=k===i?1:0);const c=CABS[i];if(!c)return;S.door=0;S.cr=0;fzs.forEach(f=>f.to=0);if(c.low){pantryG.visible=false;fillLow(i);lowG.position.set(c.cx,.1,-.1);lowG.visible=true}else{lowG.visible=false;pantryG.position.set(c.cx,1.495,-.069);pantryG.visible=true}S.cab=i}
@@ -1112,7 +1122,9 @@ function openMenu(){closeAll();$('ppTitle').textContent='Menú de la semana';$('
   $('ppDone').textContent='Guardar';$('ppDone').parentNode.hidden=true;setView('menu');$('pp').scrollTop=0}
 $('ppBody').addEventListener('input',e=>{const i=e.target.dataset.i;if(S.view==='menu'&&i!==undefined){MENU[i][+e.target.dataset.k]=e.target.value;savePapers();const b=e.target.parentNode.querySelector('.mlink');if(b)b.hidden=!recByName(e.target.value)}});
 $('ppBody').addEventListener('click',e=>{if(S.view!=='menu')return;const b=e.target.closest('.mlink');if(!b)return;const[i,k]=b.dataset.ml.split(':');const r=recByName(MENU[+i][+k]);if(r){refreshMenu();S.fromMenu=1;showRecipe(r.id)}});
-function openName(){closeAll();$('ppDone').textContent='Guardar';$('ppTitle').textContent='¿Qué ponemos aquí?';$('ppDone').parentNode.hidden=true;$('ppBody').innerHTML=`<div class="addrow"><input class="hand" id="nameIn" maxlength="9" value="${esc(NAME)}" aria-label="Letras para la nevera" placeholder="hola" autocomplete="off"></div><p class="muted">Hasta 9 letras. Luego puedes moverlas con el dedo.</p>`;setView('name');$('pp').scrollTop=0}
+function openName(){closeAll();$('ppTitle').textContent='¿Qué ponemos aquí?';$('ppDone').parentNode.hidden=true;const prev=t=>[...t].map((c,k)=>c===' '?'<b>&nbsp;</b>':`<b style="color:${LCOL[k%LCOL.length][0]}">${esc(c)}</b>`).join('');
+  $('ppBody').innerHTML=`<div class="nprev" id="nPrev" aria-hidden="true">${prev(NAME)}</div><input class="nin" id="nameIn" maxlength="9" value="${esc(NAME)}" aria-label="Letras para la nevera, hasta 9" placeholder="hola" autocomplete="off" autocapitalize="off">`;
+  $('nameIn').oninput=e=>{$('nPrev').innerHTML=prev(e.target.value.toLowerCase())};setView('name');$('pp').classList.add('mini');$('pp').scrollTop=0}
 function clipHTML(r){const img=`<img alt="" src="${dishURL(r)}">`,nm=esc(r.name),src=(r.source||'').toLowerCase(),ing=[...r.ing.map(i=>BYID[i]?BYID[i].one:i),...(r.extra||[])].join(', ');const id=esc(r.id);
   if(src==='instagram')return`<button type="button" class="clip c-ig" data-r="${id}"><div class="ph">${img}</div><div class="bar"><i></i><i></i><i></i></div><b>${esc(r.handle||'@receta')}</b> <span>${nm} ${esc(r.mins||'')}</span></button>`;
   if(src==='tiktok')return`<button type="button" class="clip c-tt" data-r="${id}">${img}<b>${nm}</b><div class="ic"><i></i><i></i><i></i></div><span>${esc(r.handle||'@receta')}</span></button>`;

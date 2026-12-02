@@ -753,7 +753,7 @@ const CT=.92,sink=new THREE.Group();sink.position.set(1.13,CT,-.1);scene.add(sin
   const mug=new THREE.Mesh(new THREE.CylinderGeometry(.034,.03,.075,20),toon('#2F6FD6'));mug.position.set(.13,.05,.05);mug.rotation.z=.25;mug.castShadow=true;dirty.add(mug);
   const pot=new THREE.Mesh(new THREE.CylinderGeometry(.07,.065,.06,24),toon('#D9473F'));pot.position.set(.12,.045,-.07);pot.castShadow=true;dirty.add(pot);
   for(let i=0;i<2;i++){const f=new THREE.Mesh(new THREE.BoxGeometry(.012,.006,.16),steel);f.position.set(-.02+i*.03,.1+i*.004,.03);f.rotation.set(.3,.6+i*.4,0);dirty.add(f)}
-  const rack=new THREE.Group();rack.position.set(.42,0,-.02);sink.add(rack);sink.userData.rack=rack;
+  const rack=new THREE.Group();rack.position.set(.36,0,-.02);sink.add(rack);sink.userData.rack=rack;
   const wire=toon('#C9CDD2');const rb=new THREE.Mesh(new THREE.BoxGeometry(.28,.012,.2),toon('#E6E2DC'));rb.position.y=.006;rack.add(rb);
   for(const z of[-.085,.085])for(let k=0;k<8;k++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.06,6),wire);w.position.set(-.12+k*.034,.04,z);rack.add(w)}
   for(const z of[-.085,.085]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.27,6),wire);t.rotation.z=Math.PI/2;t.position.set(0,.07,z);rack.add(t)}
@@ -937,7 +937,7 @@ canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};drag=nu
   try{canvas.setPointerCapture(e.pointerId)}catch(err){}});
 canvas.addEventListener('pointermove',e=>{if(drag&&down){if(!drag.on&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>7){drag.on=true;scene.attach(drag.g);drag.g.position.z=D/2+DZ+.035;drag.g.scale.setScalar(1.06)}
     if(drag.on){const hp=dragPoint(e.clientX,e.clientY,new THREE.Vector3());if(hp){drag.g.position.x=Math.max(-W/2+.04,Math.min(W/2-.04,hp.x+drag.off[0]));drag.g.position.y=Math.max(BASE+.03,Math.min(BASE+H-.04,hp.y+drag.off[1]))}return}}
-  if(pan&&down){const dx=e.clientX-pan.x;if(Math.abs(dx)>8||pan.on){pan.on=true;S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.8)):Math.max(-.5,Math.min(.92,pan.p-dx/innerWidth*2.2))}}
+  if(pan&&down){const dx=e.clientX-pan.x;if(Math.abs(dx)>8||pan.on){pan.on=true;S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.8)):Math.max(-.72,Math.min(.72,pan.p-dx/innerWidth*2.2))}}
   if(e.pointerType==='mouse'||down){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;lastMove=performance.now()}
   if(e.pointerType==='mouse')canvas.classList.toggle('hot',!!pick(e.clientX,e.clientY))});
 let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=drag.g.position.y,sn=y>=FR0?'door':y>=BASE+.31?'fz1':'fz0',tgt=SURF[sn]();drag.g.scale.setScalar(1);tgt.attach(drag.g);drag.g.position.z=DZ+.012+(++zcnt%40)*.0022;POS[drag.g.userData.drag]=[+drag.g.position.x.toFixed(4),+drag.g.position.y.toFixed(4),sn];savePos();drag=null;down=null;return}drag=null;if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(e.target!==canvas||moved>10)return;

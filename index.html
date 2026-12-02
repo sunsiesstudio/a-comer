@@ -1332,7 +1332,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   S.doorK=appr(S.doorK,S.door,dt,dur*1.1);door.rotation.y=-2.1*ease(S.doorK);lamp.intensity=.3*Math.min(1,S.doorK*3);
   if(!S.door)S.cr=0;S.crK=appr(S.crK,S.cr,dt,dur*.6);crisper.position.z=ZF+.26*ease(S.crK);
   fzs.forEach(f=>{f.k=appr(f.k,f.to,dt,dur*.7);f.g.position.z=D/2+.42*ease(f.k)});
-  L.f+=(dayF-L.f)*.05;{L.u=Math.min(1,(L.u||0)+(L.u0===undefined?(L.u0=0):dt/2.2));const nk=(1-L.f)*(1-L.on)*(L.u*L.u*(3-2*L.u));UNDER.forEach(l=>l.intensity=l.userData.i*nk);stripM.opacity=.9*nk}L.on+=((lightOn?1:0)-L.on)*.12;amb.intensity=.18+.4*Math.max(L.f,L.on);sun.intensity=.5*L.f;moon.intensity=.3*(1-L.f)*(1-L.on);kitchen.intensity=.45*L.on*(1-L.f);
+  L.f+=(dayF-L.f)*.05;{L.u=Math.min(1,(L.u||0)+(L.u0===undefined?(L.u0=0):dt/2.2));const nk=(1-L.f)*(1-L.on)*(L.u*L.u*(3-2*L.u));UNDER.forEach(l=>l.intensity=l.userData.i*nk);stripM.opacity=.9*nk}L.on+=((lightOn?1:0)-L.on)*.12;amb.intensity=.33+.25*Math.max(L.f,L.on);sun.intensity=.5*L.f;moon.intensity=.38*(1-L.f)*(1-L.on);kitchen.intensity=.45*L.on*(1-L.f);
   scene.background.copy(bgNight).lerp(bgDay,Math.max(L.f,L.on*.8));sw.userData.rocker.rotation.x=lightOn?-.35:.35;
   const tg=target();if(first){cam.p.copy(tg.p);cam.l.copy(tg.l);first=false}const a=RM?1:1-Math.exp(-dt*4.5);cam.p.lerp(tg.p,a);cam.l.lerp(tg.l,a);
   px+=(tx-px)*.06;py+=(ty-py)*.06;camera.position.copy(cam.p);if(!RM){camera.position.x+=px*.1;camera.position.y-=py*.05}camera.lookAt(cam.l);

@@ -1064,7 +1064,7 @@ function refreshList(){redraw(listCut,listCard,cutout(listArt(),8))}
 function refreshMenu(){redraw(menuCut,menuCard,cutout(menuArt(),9))}
 function build(){
   {const G=new THREE.Group();G.position.set(.4,.93,DZ+.012);door.add(G);menuCut=cutout(menuArt(),9);menuCard=stick(G,menuCut,.36,0,0,-.03,-DZ-.012,{menu:1});
-    const m=card(cutout(MAGS.estrella.draw(),8),.07);m.g.position.set(0,.125,.018);m.g.userData.front.userData={menu:1};pickables.push(m.g.userData.front);G.add(m.g);applyPos(G,'menu')}
+    const m=card(cutout(MAGS.estrella.draw(),8),.07);m.g.position.set(.2,.145,.018);m.g.userData.front.userData={menu:1};pickables.push(m.g.userData.front);G.add(m.g);applyPos(G,'menu')}
   {const G=new THREE.Group();G.position.set(.38,.44,DZ+.016);door.add(G);listCut=cutout(listArt(),8);listCard=stick(G,listCut,.28,0,0,.04,-DZ-.012,{list:1});
     const m=card(cutout(MAGS.nube.draw(),8),.065);m.g.position.set(.09,.09,.016);m.g.userData.front.userData={list:1};pickables.push(m.g.userData.front);G.add(m.g);applyPos(G,'list')}
   placeRecipes();placeName();

@@ -726,7 +726,7 @@ function menuArt(){const W=860,H=500,X0=96,CW=108,Y0=120,RH=90,ROWS=[['desayuno'
   ['#8A8178',g=>{g.font='500 14px Inter, sans-serif';ROWS.forEach(([l],r)=>g.fillText(l,22,Y0+r*RH+30))}],
   [C.ink,g=>{ROWS.forEach(([,k],r)=>MENU.forEach((m,i)=>{const t=(m[k]||'').trim();if(t)wrap(g,t,X0+i*CW+8,Y0+r*RH+34,CW-14)}))}]])}
 let SHOP={manual:[],doneAuto:[]};
-try{const s=JSON.parse(localStorage.getItem('acomer-papeles-v1')||'null');if(s){if(Array.isArray(s.menu)&&s.menu.length===7)MENU=s.menu.map((r,i)=>[MENU[i][0],r[1]||'',r.length>2?r[2]||'':MENU[i][2],r[3]||'',r[4]||'']);if(s.shop&&Array.isArray(s.shop.manual))SHOP=s.shop}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('acomer-papeles-v1')||'null');if(s){if(Array.isArray(s.menu)&&s.menu.length===7)MENU=s.menu.map((r,i)=>[MENU[i][0],r[1]||'',r.length>2?r[2]||'':MENU[i][2],r[3]||'',r[4]||'']);if(s.shop&&Array.isArray(s.shop.manual)){SHOP=s.shop;SHOP.manual.forEach(x=>{if(x.why==='para el menú')delete x.why})}}}catch(e){}
 let HIST={};try{HIST=JSON.parse(localStorage.getItem('acomer-hist')||'{}')||{}}catch(e){}
 const noteHist=()=>{const t=Date.now();MENU.forEach(([,m,c,a,b])=>[m,c,a,b].forEach(x=>{x=(x||'').trim();if(x.length>2&&!/fuera|sobras/i.test(x))HIST[x]=t}));try{localStorage.setItem('acomer-hist',JSON.stringify(HIST))}catch(e){}};
 const savePapers=()=>{try{localStorage.setItem('acomer-papeles-v1',JSON.stringify({menu:MENU,shop:SHOP}))}catch(e){}};
@@ -1415,7 +1415,7 @@ function planBuy(p){const pool=planPool(),sim=planSim(),order=plOrder();order.fo
 function planAlts(p,i,k){const mk=PLKS.find(x=>x[0]===k)[1],pool=planPool(),sim=planSim(),inWeek=new Set();p.menu.forEach(r=>[1,2,3,4].forEach(kk=>inWeek.add(norm(r[kk]||''))));
   return pool.filter(r=>(r.meals||[]).includes(mk)&&norm(r.name)!==norm(p.menu[i][k]||'')).map(r=>({r,s:sim.cost(r)-likes(r)*2.5+(inWeek.has(norm(r.name))?3:0)+(r.idea?.4:0)})).sort((a,b)=>a.s-b.s).map(x=>x.r)}
 function applyPlan(p){MENU=p.menu;const auto=new Set(ITEMS.filter(i=>!i.qty).map(i=>i.one.toLowerCase())),have=new Set(SHOP.manual.map(x=>x.t.toLowerCase()));
-  p.buy.forEach(({t,label})=>{if(auto.has(t.toLowerCase())||have.has(label.toLowerCase())||have.has(t.toLowerCase()))return;SHOP.manual.push({t:label,done:false,why:'para el menú'})});
+  p.buy.forEach(({t,label})=>{if(auto.has(t.toLowerCase())||have.has(label.toLowerCase())||have.has(t.toLowerCase()))return;SHOP.manual.push({t:label,done:false})});
   if(Array.isArray(SHOP.hide))SHOP.hide=SHOP.hide.filter(t=>!p.buy.some(b=>b.t===t));savePapers();noteHist();refreshMenu();refreshList&&refreshList();closePlan();openMenu();
   p.changed.forEach(([i,k])=>{const el=document.getElementById(`mg${i}-${k}`);if(el){el.parentNode.classList.add('flash');setTimeout(()=>el.parentNode.classList.remove('flash'),900)}});
   toast(p.buy.length?`Menú listo. ${p.buy.length} ${p.buy.length===1?'cosa':'cosas'} en Comprar`:'Menú listo, sin comprar nada')}

@@ -1307,9 +1307,8 @@ function tupMesh(t){const g=new THREE.Group(),W=.13,H=.07,Dp=.1,lc=LIDC[(t.col||
   const hit=new THREE.Mesh(new THREE.BoxGeometry(W+.01,H+.03,Dp+.01),mugHitM);hit.position.y=H/2;hit.userData={tup:t.id};g.add(hit);g.userData.hit=hit;return g}
 let TUSE=[];try{TUSE=JSON.parse(localStorage.getItem('acomer-tupuse')||'[]')}catch(e){}
 const saveTU=()=>{try{localStorage.setItem('acomer-tupuse',JSON.stringify(TUSE))}catch(e){}};
-const madToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
-const dayKey=off=>{const d=new Date(madToday()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+off);return d.toISOString().slice(0,10)};
-const slotDate=i=>{const t=(new Date(madToday()+'T12:00:00Z').getUTCDay()+6)%7;return dayKey((i-t+7)%7)};
+const dayKey=off=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const slotDate=i=>{const t=(new Date().getDay()+6)%7;return dayKey((i-t+7)%7)};
 const tupUseAt=(i,k)=>TUSE.find(u=>u.day===slotDate(i)&&u.k===k&&TUPS.some(t=>t.id===u.id));
 function runTupUse(){const today=dayKey(0);let n=0;TUSE=TUSE.filter(u=>{if(u.day>today)return true;const t=TUPS.find(x=>x.id===u.id);if(t){t.n--;n++;if(t.n<=0)TUPS=TUPS.filter(x=>x!==t)}return false});if(n){saveT();layoutTups();saveTU();toast(n===1?'Hoy toca tupper: he restado una ración':`Hoy tocan tuppers: he restado ${n} raciones`)}}
 function layoutTups(){const live=new Set(TUPS.map(t=>t.id));TUPM.forEach((m,id)=>{if(!live.has(id)){m.parent&&m.parent.remove(m);TUPM.delete(id)}});

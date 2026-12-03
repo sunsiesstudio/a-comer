@@ -1,5 +1,5 @@
 // A comer: guarda la app para abrirla sin conexión.
-const CACHE = 'acomer-v66';
+const CACHE = 'acomer-v67';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

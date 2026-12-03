@@ -280,6 +280,8 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .pledit form{position:relative}.pledit input{padding-right:52px}.plcx{position:absolute;right:6px;top:50%;width:40px;height:40px;margin-top:-20px;border:0;background:none;display:grid;place-items:center}.plcx svg{width:22px;height:22px;padding:5px;border-radius:50%;background:#B5ADA2;box-sizing:border-box}
 .pltog li{padding:0;background:none}.pltog button{min-height:36px;padding:5px 12px;border-radius:999px;border:0;background:#F1F5FA;font:14px Inter,sans-serif;color:#2B2B33}.plab small{display:block;font-weight:400;font-size:13px;color:#8A8178;margin-top:2px}
 .rvid{margin:12px 0 4px}.rvid[hidden]{display:none}.rvbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 8px;border:1.5px solid #E4DED4;border-radius:999px;background:#fff;font:600 14px Inter,sans-serif;color:#2B2B33}.rvf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.rvf.tall{aspect-ratio:9/16;max-height:72vh;width:auto;max-width:100%;margin:0 auto}
+.tupmeta{margin:4px 0 6px;font:15px/1.5 Inter,sans-serif;color:#6B6258}.tuplim{margin:0 0 18px;font:600 15px Inter,sans-serif;color:#2F7A4B}.tuplim.warn{color:#C0392B}.tupbtns{display:flex;flex-direction:column;gap:10px}.tupbtns .btn,.tupsave{width:100%}.tupsave{margin-top:22px}.tupdel{color:#C0392B}.pltup{background:#EAF7FB!important;border-color:#BFE0EC!important}
+.psug button[data-tun]{border-style:solid}
 #pp.pprof{align-items:center}#pp.pprof .rcard.paper{height:auto;max-height:92%;max-width:360px;padding:22px 20px 20px;border-radius:22px;background:#FFFDF6;box-shadow:0 18px 40px rgba(0,0,0,.3);overflow:auto}#pp.pprof .rcard.paper::before{display:none}#pp.pprof #ppTitle{font:700 24px/1.2 Fredoka,sans-serif}#pp.pprof .ppfoot{display:none}#pp.pprof #ppBody{margin:0;padding:0}
 .phead{display:flex;align-items:center;gap:16px;margin:8px 0 18px}.pav{width:76px;height:95px;border-radius:6px;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);object-fit:cover}.pcol{display:flex;flex-wrap:wrap;gap:10px;max-width:150px}.pcol button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #E4DED4}.pcol button[aria-pressed=true]{box-shadow:0 0 0 2px #2B2B33}
 .plab{display:flex;flex-direction:column;gap:6px;font:600 15px Inter,sans-serif;color:#2B2B33;margin:16px 0 8px}.plab small{font-weight:400;font-size:13px;color:#8A8178}.pin{min-height:44px;border:1.5px solid #E4DED4;border-radius:12px;padding:8px 12px;font:16px Inter,sans-serif;background:#fff}
@@ -406,7 +408,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
     <p class="pantry" id="rcPan"></p>
     <h4>Paso a paso</h4>
     <ol class="steps" id="rcSteps"></ol>
-    <div class="row rcbtns"><button class="mini" type="button" id="rStick"></button><button class="mini" type="button" id="rEdit">Editar</button><button type="button" id="rBack" hidden>Cerrar</button></div>
+    <div class="row rcbtns"><button class="mini" type="button" id="rStick"></button><button class="mini" type="button" id="rEdit">Editar</button><button class="mini" type="button" id="rTup">Guardar en tupper</button><button type="button" id="rBack" hidden>Cerrar</button></div>
   </article>
 </div>
 <div id="pl" hidden><div class="plcard" role="dialog" aria-modal="true" aria-labelledby="plTitle"><div class="plhead"><h3 id="plTitle"></h3><button type="button" id="plX" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="#2B2B33" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="plbody" id="plBody"></div><div class="plfoot" id="plFoot"></div></div></div>
@@ -434,6 +436,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 <div id="act" hidden><div class="actin" role="menu" aria-label="Añadir">
   <button type="button" role="menuitem" data-a="ticket"><b>Ticket de la compra</b><span>Foto, captura de la app del súper o PDF</span></button>
   <button type="button" role="menuitem" data-a="food"><b>Alimento a mano</b><span>Busca y suma lo que tengas</span></button>
+  <button type="button" role="menuitem" data-a="tup"><b>Tupper con comida</b><span>Raciones que has cocinado, a la nevera o al congelador</span></button>
   <button type="button" role="menuitem" data-a="recipe"><b>Receta</b><span>Pega un enlace o escríbela</span></button>
 </div></div>
 <input type="file" id="tkFile" accept="image/*,application/pdf,.pdf" hidden>
@@ -1233,7 +1236,7 @@ const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
 const extraPick=()=>{const a=[clock.userData.hit,PLANT.userData.hit,FRAME.userData.hit,...DRAWERS.flatMap(d=>d.g.children.filter(m=>m.userData&&m.userData.drawer!==undefined)),FLOOR,...MUGS.map(m=>m.userData.hit),...(lowG.visible?LOWO.map(m=>m.userData.hit):[]),handle.children[3],sw.userData.hit,...CABS.flatMap(c=>[c.dm,c.kn]),sink.userData.hit,book.userData.hit,door.userData.slab,door.children[1]];door.children[1].userData={door:1};crisper.traverse(o=>{if(o.userData.crisper)a.push(o)});fzs.forEach(f=>f.g.traverse(o=>{if(o.userData.fz!==undefined)a.push(o)}));return a};
 let EXTRA=[];
-function pickHit(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);return ray.intersectObjects([...EXTRA,...(lowG.visible?LOWO.map(o=>o.userData.hit):[]),...(S.drw>=0&&DRAWERS[S.drw]?[DRAWERS[S.drw].tray.userData.hit]:[]),...pickables],false).find(h=>vis(h.object))}
+function pickHit(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);return ray.intersectObjects([...EXTRA,...(lowG.visible?LOWO.map(o=>o.userData.hit):[]),...(S.drw>=0&&DRAWERS[S.drw]?[DRAWERS[S.drw].tray.userData.hit]:[]),...(typeof tupHits==='function'?tupHits():[]),...pickables],false).find(h=>vis(h.object))}
 function pick(x,y){const h=pickHit(x,y);return h&&h.object.userData}
 const dragOf=o=>{for(;o;o=o.parent){if(o.userData&&o.userData.drag)return o}return null};
 let pan=null;S.pan=0;let drag=null;const plane=new THREE.Plane(),tmpV=new THREE.Vector3(),tmpN=new THREE.Vector3();
@@ -1256,6 +1259,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   if(d.floor){closeAll();return}
   if(d.plant){PLANT.userData.t=0;return}
   if(d.prof){openProfile();return}
+  if(d.tup){openTup(d.tup);return}
   if(d.drawer!==undefined){S.drw===d.drawer?closeAll():openDrawer(d.drawer)}
   else if(d.clock){if(S.clockZ)S.clockZ=0;else{closeAll();S.clockZ=1}}
   else if(d.light){toggleLight()}
@@ -1277,11 +1281,60 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   else if(d.toast)toast(d.toast)});
 
 function setView(v){S.view=v;for(const[id,name]of[['vList','list'],['vItem','item'],['vAdd','add']])$(id).hidden=v!==name;
-  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');document.body.classList.toggle('addm',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food','prof'].includes(v);if(v!=='name')$('pp').classList.remove('pmini');if(v!=='prof')$('pp').classList.remove('pprof');if(v!=='menu')$('pp').classList.remove('pmenu');$('bd').hidden=v!=='book';
+  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');document.body.classList.toggle('addm',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food','prof','tup','tupadd'].includes(v);if(v!=='name')$('pp').classList.remove('pmini');if(!['prof','tup','tupadd'].includes(v))$('pp').classList.remove('pprof');if(v!=='menu')$('pp').classList.remove('pmenu');$('bd').hidden=v!=='book';
   
   $('hint').textContent=v==='none'?'toca el tirador o un cajón':v==='list'?'toca un alimento':v==='item'?'ajusta lo que tienes':v==='add'?'tu receta irá a la puerta':'tu receta en la nevera'}
 function openCab(i){const c0=CABS[i];if(!c0)return;const sink=c0.low&&c0.side>0&&c0.n<2;if(sink){const pj2=CABS.findIndex(o=>o.low&&o.side>0&&o.n===(c0.n^1));const other=CABS[pj2];if(c0.to){c0.to=0;if(!other.to){closeAll()}return}const keep=other.to;closeAll();c0.to=1;if(keep)other.to=1;c0.mid=other.mid=(c0.cx+other.cx)/2;S.cab=CABS.indexOf(c0);pantryG.visible=false;fillLow(c0);lowG.position.set(c0.mid,.1,-.1);lowG.visible=true;return}
   const pj=!c0.low?CABS.findIndex(o=>!!o.low===!!c0.low&&o.side===c0.side&&o.n===(c0.n^1)):-1;CABS.forEach((c,k)=>c.to=k===i||k===pj?1:0);const c=c0;const mid=pj>=0?(c.cx+CABS[pj].cx)/2:c.cx;c.mid=mid;if(pj>=0)CABS[pj].mid=mid;S.door=0;S.cr=0;fzs.forEach(f=>f.to=0);if(c.low){pantryG.visible=false;fillLow(c);lowG.position.set(mid,.1,-.1);lowG.visible=true}else{lowG.visible=false;pantryG.position.set(mid,1.495,-.069);pantryG.visible=true}S.cab=i}
+/* tuppers de raciones cocinadas */
+let TUPS=[];try{TUPS=JSON.parse(localStorage.getItem('acomer-tuppers')||'[]')}catch(e){}
+const saveT=()=>{try{localStorage.setItem('acomer-tuppers',JSON.stringify(TUPS))}catch(e){}};
+const TUPM=new Map(),tupGlass=new THREE.MeshBasicMaterial({color:'#D6EEF6',transparent:true,opacity:.22,depthWrite:false}),tupEdge=new THREE.MeshBasicMaterial({color:'#CFE6EE',transparent:true,opacity:.7,depthWrite:false});
+const LIDC=['#7FC3EA','#F2A7B8','#8FD19E','#FFC233','#B9A3F0','#F59E6B'];
+function tupFood(n){const t=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const R=[[/tomate|bolonesa|lasana|albondiga|pizza|gazpacho|salmorejo|chorizo|riojana/,'#D9553B'],[/curry|garbanzo|cuscus|paella|amarill|calabaza|tortilla|zanahoria/,'#E8A33A'],[/lenteja|estofado|guiso|ternera|carne|fabada|cocido/,'#8A5A3B'],[/espinaca|verde|pesto|brocoli|calabacin|menestra|guisante/,'#6FA35A'],[/arroz|crema|bechamel|risotto|pure|patata|quiche|leche/,'#EFE2C4'],[/pasta|macarron|espagueti|fideo|carbonara/,'#F2D27A'],[/pollo|pavo|merluza|pescado|salmon/,'#E9C9A3']];for(const[re,c]of R)if(re.test(t))return c;return'#C98A56'}
+function tupLabel(name){const c=cv(256,96),g=c.getContext('2d');g.fillStyle='#FFFDF6';g.fillRect(0,0,256,96);g.fillStyle='#2B2B33';let fs=40;g.font=`700 ${fs}px Caveat, cursive`;let t=name||'Tupper';while(g.measureText(t).width>236&&fs>22){fs-=2;g.font=`700 ${fs}px Caveat, cursive`}if(g.measureText(t).width>236){while(g.measureText(t+'…').width>236)t=t.slice(0,-1);t+='…'}g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,50);return texOf(c)}
+function tupMesh(t){const g=new THREE.Group(),W=.13,H=.07,Dp=.1,lc=LIDC[(t.col||0)%LIDC.length];
+  const body=new THREE.Mesh(new THREE.BoxGeometry(W,H,Dp),tupGlass);body.position.y=H/2;body.renderOrder=3;g.add(body);
+  for(const x of[-1,1])for(const z of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.004,H,.004),tupEdge);p.position.set(x*W/2,H/2,z*Dp/2);g.add(p)}
+  const rim=new THREE.Mesh(new THREE.BoxGeometry(W+.004,.005,Dp+.004),tupEdge);rim.position.y=.0025;g.add(rim);
+  const food=new THREE.Mesh(new THREE.BoxGeometry(W-.012,H*.62,Dp-.012),new THREE.MeshBasicMaterial({color:tupFood(t.name)}));food.position.y=H*.31+.004;g.add(food);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(W-.012,.006,Dp-.012),new THREE.MeshBasicMaterial({color:new THREE.Color(tupFood(t.name)).multiplyScalar(.85)}));top.position.y=H*.62+.004;g.add(top);
+  const lid=new THREE.Mesh(new THREE.BoxGeometry(W+.008,.012,Dp+.008),toon(lc));lid.position.y=H+.006;lid.castShadow=true;g.add(lid);
+  for(const s of[-1,1]){const tab=new THREE.Mesh(new THREE.BoxGeometry(.03,.014,.006),toon(lc));tab.position.set(0,H+.002,s*(Dp/2+.006));g.add(tab)}
+  const tex=tupLabel(t.name),lab=new THREE.Mesh(new THREE.PlaneGeometry(.07,.026),new THREE.MeshBasicMaterial({map:tex}));lab.position.set(-.022,H*.82,Dp/2+.0015);lab.rotation.z=.04;g.add(lab);
+  const lab2=new THREE.Mesh(new THREE.PlaneGeometry(.08,.03),new THREE.MeshBasicMaterial({map:tex}));lab2.rotation.x=-Math.PI/2;lab2.rotation.z=.05;lab2.position.set(0,H+.0125,.01);g.add(lab2);
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(W+.01,H+.03,Dp+.01),mugHitM);hit.position.y=H/2;hit.userData={tup:t.id};g.add(hit);g.userData.hit=hit;return g}
+function layoutTups(){const live=new Set(TUPS.map(t=>t.id));TUPM.forEach((m,id)=>{if(!live.has(id)){m.parent&&m.parent.remove(m);TUPM.delete(id)}});
+  const fr=TUPS.filter(t=>t.w==='f'),fz=TUPS.filter(t=>t.w==='z');
+  const FX=[-.1,.1,.3,-.3],FY=[1.29,1.0,1.58];fr.forEach((t,i)=>{const slot=i%12,lvl=Math.floor(i/12);if(lvl>1){const m=TUPM.get(t.id);if(m)m.visible=false;return}let m=TUPM.get(t.id);if(!m){m=tupMesh(t);TUPM.set(t.id,m);m.userData.born=performance.now()}if(m.parent!==fridge)fridge.add(m);m.visible=true;m.scale.setScalar(1.25);m.position.set(FX[slot%4],FY[Math.floor(slot/4)]+.001+lvl*.104,-.15+lvl*.004);m.rotation.y=((i*37)%5-2)*.02});
+  const ZX=[-.29,-.145,0,.145,.29];fz.forEach((t,i)=>{const dr=Math.floor(i/10)%2,k=i%10,slot=k%5,lvl=Math.floor(k/5);if(i>=20){const m=TUPM.get(t.id);if(m)m.visible=false;return}let m=TUPM.get(t.id);if(!m){m=tupMesh(t);TUPM.set(t.id,m);m.userData.born=performance.now()}const par=fzs[dr].g;if(m.parent!==par)par.add(m);m.visible=true;m.position.set(ZX[slot],.056+lvl*.084,-.1);m.rotation.y=((i*29)%5-2)*.02})}
+layoutTups();
+const tupHits=()=>[...TUPM.values()].filter(m=>m.visible).map(m=>m.userData.hit);
+const DAYN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const tupLife=t=>t.w==='z'?90:4;
+function tupInfo(t){const age=Math.floor((Date.now()-t.d)/864e5),life=tupLife(t),left=life-age,end=new Date(t.d+life*864e5);
+  const when=age===0?'hoy':age===1?'ayer':age<7?'el '+DAYN[new Date(t.d).getDay()]:`hace ${age} días`;
+  const lim=t.w==='z'?`Aguanta congelado hasta ${end.toLocaleDateString('es-ES',{day:'numeric',month:'long'})}`:left>1?`Mejor comerlo antes del ${DAYN[end.getDay()]}`:left===1?'Mejor comerlo mañana como tarde':left===0?'Mejor comerlo hoy':'Lleva demasiados días, mejor no arriesgar';
+  return{when,lim,warn:left<=0}}
+let TUPSEL=null,TUPADD={name:'',n:2,w:'f'};
+function openTup(id){const t=TUPS.find(x=>x.id===id);if(!t)return;TUPSEL=id;$('ppTitle').textContent=t.name;$('ppDone').parentNode.hidden=true;const inf=tupInfo(t);
+  $('ppBody').innerHTML=`<p class="tupmeta">${t.n} ${t.n===1?'ración':'raciones'} · ${t.w==='z'?'en el congelador':'en la nevera'}<br>Guardado ${inf.when}</p><p class="tuplim${inf.warn?' warn':''}">${inf.lim}</p>
+  <div class="tupbtns"><button class="btn dark" type="button" data-tu="eat">Me como una ración</button><button class="mini" type="button" data-tu="move">${t.w==='z'?'Pasar a la nevera para descongelar':'Pasar al congelador'}</button><button class="mini ghost tupdel" type="button" data-tu="del">Tirar</button></div>`;
+  setView('tup');$('pp').classList.add('pprof')}
+function openTupAdd(name){closeAll();TUPADD={name:name||'',n:2,w:'f'};renderTupAdd();setView('tupadd');$('pp').classList.add('pprof');if(!name)setTimeout(()=>{try{$('tuName').focus()}catch(e){}},250)}
+function renderTupAdd(){$('ppTitle').textContent='Guardar en tupper';$('ppDone').parentNode.hidden=true;const today=(new Date().getDay()+6)%7,sug=[...new Set([MENU[today]&&MENU[today][1],MENU[today]&&MENU[today][2],...RECIPES.map(r=>r.name)].filter(Boolean))].filter(s=>norm(s)!==norm(TUPADD.name)).slice(0,6);
+  $('ppBody').innerHTML=`<label class="plab">¿Qué has cocinado?<input class="pin" id="tuName" maxlength="50" value="${esc(TUPADD.name)}" placeholder="Ej.: Lentejas con verduras" autocomplete="off"></label><div class="psug">${sug.map(s=>`<button type="button" data-tun="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+  <div class="plab">¿Cuántas raciones?</div><div class="pseg">${[1,2,3,4,5,6].map(n=>`<button type="button" data-tuc="${n}" aria-pressed="${TUPADD.n===n}">${n}</button>`).join('')}</div>
+  <div class="plab">¿Dónde lo guardas?</div><div class="pseg"><button type="button" data-tuw="f" aria-pressed="${TUPADD.w==='f'}">Nevera · 4 días</button><button type="button" data-tuw="z" aria-pressed="${TUPADD.w==='z'}">Congelador · 3 meses</button></div>
+  <button class="btn dark tupsave" type="button" data-tu="save">Guardar</button>`}
+$('ppBody').addEventListener('input',e=>{if(S.view==='tupadd'&&e.target.id==='tuName')TUPADD.name=e.target.value});
+$('ppBody').addEventListener('click',e=>{if(S.view==='tupadd'){const n=e.target.closest('[data-tun]'),c=e.target.closest('[data-tuc]'),w=e.target.closest('[data-tuw]');if(n)TUPADD.name=n.dataset.tun;else if(c)TUPADD.n=+c.dataset.tuc;else if(w)TUPADD.w=w.dataset.tuw;if(n||c||w){renderTupAdd();return}
+    if(e.target.closest('[data-tu="save"]')){const name=TUPADD.name.trim();if(!name){toast('Ponle nombre al plato');try{$('tuName').focus()}catch(err){}return}const t={id:'t'+Date.now(),name,n:TUPADD.n,w:TUPADD.w,d:Date.now(),col:TUPS.length%LIDC.length};TUPS.push(t);saveT();layoutTups();const w2=t.w,i=TUPS.filter(x=>x.w==='z').indexOf(t);closeAll();if(w2==='f')openDoor();else openFz(Math.floor(Math.max(0,i)/10)%2);toast(`${t.n} ${t.n===1?'ración guardada':'raciones guardadas'} en ${w2==='z'?'el congelador':'la nevera'}`)}return}
+  if(S.view!=='tup')return;const b=e.target.closest('[data-tu]');if(!b)return;const t=TUPS.find(x=>x.id===TUPSEL);if(!t)return;const m=b.dataset.tu;
+  if(m==='eat'){t.n--;if(t.n<=0){TUPS=TUPS.filter(x=>x!==t);toast('Tupper vacío, a lavar')}else toast(`Quedan ${t.n} ${t.n===1?'ración':'raciones'}`)}
+  else if(m==='move'){t.w=t.w==='z'?'f':'z';t.d=t.w==='f'?Date.now()-2*864e5:Date.now();toast(t.w==='z'?'Al congelador':'A la nevera, en un día estará descongelado')}
+  else if(m==='del'){TUPS=TUPS.filter(x=>x!==t);toast('Tirado')}
+  saveT();layoutTups();if(TUPS.includes(t)&&m!=='move')openTup(t.id);else{closeAll();if(m==='move'){if(t.w==='f')openDoor();else openFz(Math.floor(Math.max(0,TUPS.filter(x=>x.w==='z').indexOf(t))/10)%2)}}});
 function openDoor(){CABS.forEach(c=>c.to=0);S.pan=0;fzs.forEach(f=>f.to=0);S.door=1;S.rec=null;if(S.view!=='item')showList();else setView('item')}
 function openFz(i){S.door=0;S.cr=0;S.rec=null;fzs.forEach((f,k)=>f.to=k===i?1:0);if(S.view!=='item')showList();else setView('item')}
 function closeAll(){$('ppEx').hidden=true;$('ppEd').hidden=true;S.clockZ=0;S.drw=-1;DRAWERS.forEach(d=>d.to=0);CABS.forEach(c=>c.to=0);S.cab=-1;S.pan=0;S.door=0;S.cr=0;S.sel=null;S.rec=null;fzs.forEach(f=>f.to=0);setView('none');updSlots()}
@@ -1459,7 +1512,7 @@ function renderPlan(){const b=$('plBody'),f=$('plFoot');
   const p=PL.p,today=(new Date().getDay()+6)%7,empty=p.menu.some(r=>[1,2,3,4].some(k=>!(r[k]||'').trim()));planBuy(p);
   $('plTitle').textContent='Editar menú';
   const row=(i,lab,k)=>{const key=i+':'+k,nm=p.menu[i][k]||'',open=p.open===key;let h=`<div class="plrow${open?' open':''}"><span>${lab}</span><button type="button" class="plname" data-pled="${key}">${nm?esc(nm):'<i>vacío</i>'}</button><button type="button" class="plsh" data-plsh="${key}" aria-label="${nm?'Otra idea':'Sugerir algo'} para ${lab.toLowerCase()}">${nm?SHUF:SPARK}</button></div>`;
-    if(open){const al=planAlts(p,i,k).slice(0,5);h+=`<div class="pledit"><form data-plin="${key}"><input value="${esc(nm)}" maxlength="60" placeholder="Escribe lo que quieras" aria-label="${lab}" autocomplete="off" enterkeyhint="done"><button type="button" class="plcx" aria-label="Borrar"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></form><div class="pseg">${al.map(r=>`<button type="button" data-plpick="${key}" data-v="${esc(r.name)}">${esc(r.name)}</button>`).join('')}</div><div class="plact">${nm?`<button type="button" class="mini ghost" data-plclr="${key}">Dejar vacío</button>`:''}<button type="button" class="mini" data-pled="${key}">Listo</button></div></div>`}return h};
+    if(open){const al=planAlts(p,i,k).slice(0,5);h+=`<div class="pledit"><form data-plin="${key}"><input value="${esc(nm)}" maxlength="60" placeholder="Escribe lo que quieras" aria-label="${lab}" autocomplete="off" enterkeyhint="done"><button type="button" class="plcx" aria-label="Borrar"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></form><div class="pseg">${TUPS.filter(t=>norm(t.name)!==norm(nm)).map(t=>`<button type="button" class="pltup" data-plpick="${key}" data-v="${esc(t.name)}">De tupper · ${esc(t.name)}</button>`).join('')}${al.map(r=>`<button type="button" data-plpick="${key}" data-v="${esc(r.name)}">${esc(r.name)}</button>`).join('')}</div><div class="plact">${nm?`<button type="button" class="mini ghost" data-plclr="${key}">Dejar vacío</button>`:''}<button type="button" class="mini" data-pled="${key}">Listo</button></div></div>`}return h};
   b.innerHTML=`<div class="plauto">${empty?`<button type="button" data-pl="fill">${SPARK}Rellenar huecos</button>`:''}<button type="button" data-pl="all">${SPARK}Proponer semana nueva</button></div>
   ${plOrder().map(i=>`<div class="plday"><h5>${MDN[i]}${i===today?' <small>hoy</small>':''}</h5>${MROWS.map(([lab,k])=>row(i,lab,k)).join('')}</div>`).join('')}
   ${p.have.length?`<div class="plab">Lo apunto en tu cocina<small>Para los platos que has puesto tú. Toca uno si no lo tienes.</small></div><ul class="mpbuy pltog">${p.have.map(x=>`<li><button type="button" data-plfl="${esc(x.t)}">${esc(x.label)}</button></li>`).join('')}</ul>`:''}
@@ -1474,6 +1527,7 @@ function openMenu(){closeAll();$('ppTitle').textContent='Menú de la semana';MEN
 $('ppBody').addEventListener('click',e=>{if(S.view!=='menu'||e.target.closest('.mlink'))return;const sl=e.target.closest('[data-edit]');if(sl)openPlan(sl.dataset.edit)});
 $('ppBody').addEventListener('keydown',e=>{if(S.view==='menu'&&(e.key==='Enter'||e.key===' ')&&e.target.dataset.edit){e.preventDefault();openPlan(e.target.dataset.edit)}});
 $('ppEd').onclick=()=>openPlan();
+$('rTup').onclick=()=>{const r=RECOF(S.rec);openTupAdd(r?r.name:'')};
 $('pl').addEventListener('pointerdown',e=>{if(e.target.closest('.plcx'))e.preventDefault()});
 $('pl').addEventListener('click',e=>{if(e.target===$('pl')){closePlan();return}const cx=e.target.closest('.plcx');if(cx){const i=cx.parentNode.querySelector('input');i.value='';try{i.focus()}catch(err){}return}if(e.target.closest('#plX')){closePlan();return}if(dietClick(e)){renderPlan();return}
   const fl=e.target.closest('[data-plfl]');if(fl){PL.p.flip=PL.p.flip||new Set();const t=fl.dataset.plfl;PL.p.flip.has(t)?PL.p.flip.delete(t):PL.p.flip.add(t);const y=$('plBody').scrollTop;renderPlan();$('plBody').scrollTop=y;return}
@@ -1676,7 +1730,7 @@ function renderFood(){const q=norm(($('fdIn')||{}).value||'');const L=ITEMS.filt
   $('fdList').innerHTML=L.map(it=>`<button type="button" class="sg" data-fa="${it.id}"><img alt="" src="${iconOf(it.id)}">${esc(it.title)}<small class="${it.qty?'':'no'}">${it.qty?esc(label(it)):'no tienes'} · ${DEST[it.p]}</small></button>`).join('')||'<p class="muted">No está en la lista todavía.</p>'}
 $('ppBody').addEventListener('click',e=>{if(S.view!=='food')return;const b=e.target.closest('[data-fa]');if(!b)return;const it=BYID[b.dataset.fa];const before=Math.min(it.qty,it.max);if(!it.qty)it.expDate=plus(it.exp);it.qty=Math.min(48,it.qty+1);layout(it,before);save();refreshList();renderFood();toast(`+1 ${it.one}`)});
 $('addBtn').onclick=()=>{const r=$('addBtn').getBoundingClientRect(),m=document.querySelector('.actin');m.style.top=Math.round(r.bottom+10)+'px';m.style.right=Math.round(innerWidth-r.right)+'px';$('act').hidden=false};
-$('act').addEventListener('click',e=>{const b=e.target.closest('[data-a]');$('act').hidden=true;if(!b)return;const a=b.dataset.a;if(a==='ticket')$('tkFile').click();else if(a==='food')openFood();else openAdd()});
+$('act').addEventListener('click',e=>{const b=e.target.closest('[data-a]');$('act').hidden=true;if(!b)return;const a=b.dataset.a;if(a==='ticket')$('tkFile').click();else if(a==='food')openFood();else if(a==='tup')openTupAdd();else openAdd()});
 let tT;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2800)}
 
 /* ---------- hora del día ---------- */

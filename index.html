@@ -1349,11 +1349,11 @@ const SURF={door:()=>door,fz0:()=>fzs[0].g,fz1:()=>fzs[1].g};const surfName=o=>o
 canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};drag=null;const h=pickHit(e.clientX,e.clientY);const g=h&&dragOf(h.object);
   if(g&&!S.door&&!fzs.some(f=>f.to||f.k>.01)&&!['recipe','menu','shop','name','add','book'].includes(S.view)){plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0,0,1),new THREE.Vector3(0,0,D/2+DZ+.03));
     const hp=dragPoint(e.clientX,e.clientY,new THREE.Vector3());if(hp){const wp=g.getWorldPosition(new THREE.Vector3());drag={g,off:[wp.x-hp.x,wp.y-hp.y],on:false}}}
-  if(!drag&&!['item','recipe','menu','shop','name','add'].includes(S.view))pan={x:e.clientX,p:S.pan};
+  if(!drag&&!['item','recipe','menu','shop','name','add'].includes(S.view))pan={x:e.clientX,y:e.clientY,p:S.pan};
   try{canvas.setPointerCapture(e.pointerId)}catch(err){}});
 canvas.addEventListener('pointermove',e=>{if(drag&&down){if(!drag.on&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>7){drag.on=true;scene.attach(drag.g);drag.g.position.z=D/2+DZ+.035;drag.g.scale.setScalar(1.06)}
     if(drag.on){const hp=dragPoint(e.clientX,e.clientY,new THREE.Vector3());if(hp){drag.g.position.x=Math.max(-W/2+.04,Math.min(W/2-.04,hp.x+drag.off[0]));drag.g.position.y=Math.max(BASE+.03,Math.min(BASE+H-.04,hp.y+drag.off[1]))}return}}
-  if(pan&&down){const dx=e.clientX-pan.x;if(Math.abs(dx)>8||pan.on){pan.on=true;S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.8)):Math.max(-.72,Math.min(.72,pan.p-dx/innerWidth*2.2))}}
+  if(pan&&down){let dx=e.clientX-pan.x;const dy=e.clientY-pan.y;if(!pan.on&&!pan.no){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx))pan.no=true;else if(Math.abs(dx)>26&&Math.abs(dx)>Math.abs(dy)*1.8){pan.on=true;pan.x=e.clientX;dx=0}}if(pan.on){S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.3)):Math.max(-.72,Math.min(.72,pan.p-dx/innerWidth*1.6))}}
   if(e.pointerType==='mouse'||down){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;lastMove=performance.now()}
   if(e.pointerType==='mouse')canvas.classList.toggle('hot',!!pick(e.clientX,e.clientY))});
 let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=drag.g.position.y,sn=y>=FR0?'door':y>=BASE+.31?'fz1':'fz0',tgt=SURF[sn]();drag.g.scale.setScalar(1);tgt.attach(drag.g);drag.g.position.z=DZ+.012+(++zcnt%40)*.0022;POS[drag.g.userData.drag]=[+drag.g.position.x.toFixed(4),+drag.g.position.y.toFixed(4),sn];savePos();drag=null;down=null;return}drag=null;if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(e.target!==canvas||moved>10)return;

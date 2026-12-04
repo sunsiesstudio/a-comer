@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // Datos de cada persona: su cocina y su perfil (gustos, alergias, foto)
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Una cocina compartida: nevera, recetas, menú, Comprar, recetario, tuppers
+    match /kitchens/{kid} {
+      function member() { return signedIn() && request.auth.uid in get(/databases/$(database)/documents/kitchens/$(kid)).data.members; }
+      allow get, list: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid];
+      allow update: if signedIn() && request.auth.uid in resource.data.members
+        && request.resource.data.owner == resource.data.owner;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /state/{key} {
+        allow read: if member();
+        allow write: if member() && request.resource.data.v is string && request.resource.data.v.size() < 1000000;
+      }
+    }
+  }
+}

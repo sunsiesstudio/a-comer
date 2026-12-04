@@ -285,6 +285,7 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .mtag{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;background:#EAF7FB;color:#2F6FD6;font:600 11px Inter,sans-serif;font-style:normal}.mtup{display:block;margin-top:4px;max-width:calc(100% - 34px);padding:2px 0;border:0;background:none;font:600 12px Inter,sans-serif;color:#2F6FD6;text-decoration:underline;text-underline-offset:2px;text-align:left}
 .tusub{margin:10px 0 6px;font-size:13px}.tusug button{font-size:14px}.pseg .tun{min-width:44px;justify-content:center}
 .plinline{flex:1;position:relative;min-width:0}.plinline input{width:100%;min-height:44px;border:0;border-bottom:2px solid #E2483D;border-radius:0;padding:4px 40px 4px 0;background:transparent;font:700 22px/1.1 Caveat,cursive;color:#2B2B33;outline:none}.plinline .plcx{right:0}.plinline .plcx svg{width:20px;height:20px}
+.acct{margin:0 0 6px;padding:2px 0 16px;border-bottom:1px solid #EEE7DC;display:flex;flex-direction:column;gap:10px}.acct .plab{margin:6px 0 0}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;border:1.5px solid #E4DED4;color:#2B2B33}.acform{display:flex;flex-direction:column;gap:8px}.acform .btn{width:100%}.acrow{display:flex;flex-wrap:wrap;gap:4px 16px}.aclink{min-height:36px;padding:0;border:0;background:none;font:600 14px Inter,sans-serif;color:#2F6FD6;text-align:left}.acmsg{margin:0;font:14px Inter,sans-serif;color:#C0392B}.acctme{margin:0;font:600 15px Inter,sans-serif}
 #pp.pprof{align-items:center}#pp.pprof .rcard.paper{height:auto;max-height:92%;max-width:360px;padding:22px 20px 20px;border-radius:22px;background:#FFFDF6;box-shadow:0 18px 40px rgba(0,0,0,.3);overflow:auto}#pp.pprof .rcard.paper::before{display:none}#pp.pprof #ppTitle{font:700 24px/1.2 Fredoka,sans-serif}#pp.pprof .ppfoot{display:none}#pp.pprof #ppBody{margin:0;padding:0}
 .phead{display:flex;align-items:center;gap:16px;margin:8px 0 18px}.pav{width:76px;height:95px;border-radius:6px;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);object-fit:cover}.pcol{display:flex;flex-wrap:wrap;gap:10px;max-width:150px}.pcol button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #E4DED4}.pcol button[aria-pressed=true]{box-shadow:0 0 0 2px #2B2B33}
 .plab{display:flex;flex-direction:column;gap:6px;font:600 15px Inter,sans-serif;color:#2B2B33;margin:16px 0 8px}.plab small{font-weight:400;font-size:13px;color:#8A8178}.pin{min-height:44px;border:1.5px solid #E4DED4;border-radius:12px;padding:8px 12px;font:16px Inter,sans-serif;background:#fff}
@@ -828,8 +829,24 @@ let FRAME=null;function buildFrame(){const g=new THREE.Group();g.position.set(1.
   const hb=new THREE.Mesh(new THREE.BoxGeometry(.16,.2,.08),mugHitM);hb.position.y=H/2;hb.userData={prof:1};g.add(hb);g.userData.hit=hb;g.userData.t=-1;FRAME=g;loadAv();return g}
 const updFrame=()=>{if(!FRAME)return;const m=FRAME.userData.ph.material;if(m.map)m.map.dispose();m.map=texOf(avatarCanvas());m.needsUpdate=true};
 const NOSUG=['pescado','picante','champiñones','legumbres','lácteos','carne','huevo'],MASUG=['verdura','legumbres','pescado','platos de menos de 15 min','pasta','arroz','fruta'];
+let ACCT={mode:'',msg:''};
+function acctHTML(){const C=window.CLOUD;if(!C||!C.on)return'';const u=C.user;
+  if(u)return`<div class="acct"><div class="plab">Tu cuenta<small>Todo se guarda solo en tu cuenta</small></div><p class="acctme">${esc(u.email||u.displayName||'')}</p><button type="button" class="mini ghost" data-ac="out">Cerrar sesión</button></div>`;
+  return`<div class="acct"><div class="plab">Guarda tus cosas en tu cuenta<small>Así no se pierde nada y lo ves en cualquier móvil</small></div>
+  <button type="button" class="btn gbtn" data-ac="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar con Google</button>
+  ${ACCT.mode?`<form class="acform" data-acf="${ACCT.mode}">${ACCT.mode==='up'?'<input class="pin" name="name" placeholder="Tu nombre" autocomplete="given-name">':''}<input class="pin" name="email" type="email" value="${esc(ACCT.em||'')}" placeholder="Email" autocomplete="email" required><input class="pin" name="pass" type="password" placeholder="Contraseña" autocomplete="${ACCT.mode==='up'?'new-password':'current-password'}" minlength="6" required><button class="btn dark" type="submit">${ACCT.mode==='up'?'Crear cuenta':'Entrar'}</button>
+    <div class="acrow">${ACCT.mode==='up'?'<button type="button" class="aclink" data-ac="in">Ya tengo cuenta</button>':'<button type="button" class="aclink" data-ac="up">Crear cuenta</button><button type="button" class="aclink" data-ac="reset">He olvidado la contraseña</button>'}</div></form>`:`<button type="button" class="aclink" data-ac="in">Entrar con email</button>`}
+  ${ACCT.msg?`<p class="acmsg">${esc(ACCT.msg)}</p>`:''}</div>`}
+const reAcct=()=>{const el=document.querySelector('#ppBody .acctw');if(el)el.innerHTML=acctHTML()};
+window.addEventListener('acomer-auth',()=>{if(S.view==='prof')reAcct()});
+$('ppBody').addEventListener('click',async e=>{if(S.view!=='prof')return;const b=e.target.closest('[data-ac]');if(!b)return;const m=b.dataset.ac,C=window.CLOUD;ACCT.msg='';
+  if(m==='in'||m==='up'){ACCT.mode=m;reAcct();return}
+  try{if(m==='google'){await C.google()}else if(m==='out'){await C.out();toast('Has cerrado sesión')}else if(m==='reset'){const em=(document.querySelector('.acform [name=email]')||{}).value;if(!em){ACCT.msg='Escribe tu email y vuelve a tocar.';reAcct();return}await C.reset(em);ACCT.msg='Te he enviado un email para cambiar la contraseña.'}}catch(err){ACCT.msg=C.err(err)}reAcct()});
+$('ppBody').addEventListener('submit',async e=>{if(S.view!=='prof')return;const f=e.target.closest('[data-acf]');if(!f)return;e.preventDefault();const C=window.CLOUD,v=n=>(f.querySelector(`[name=${n}]`)||{}).value||'';ACCT.msg='';ACCT.em=v('email');
+  try{if(f.dataset.acf==='up')await C.signUp(v('email').trim(),v('pass'),v('name').trim());else await C.signIn(v('email').trim(),v('pass'));ACCT.mode=''}catch(err){ACCT.msg=C.err(err)}reAcct()},true);
 function profHTML(){const chips=(k,sug)=>`<div class="ptags">${PROF[k].map((t,i)=>`<span class="ptag">${esc(t)}<button type="button" data-pdel="${k}:${i}" aria-label="Quitar ${esc(t)}">×</button></span>`).join('')}</div><form class="paddf" data-padd="${k}"><input maxlength="30" placeholder="Escribe y pulsa intro…" aria-label="${k==='no'?'No me gusta':'Quiero más'}" autocomplete="off" enterkeyhint="done"></form><div class="psug">${sug.filter(s=>!PROF[k].some(t=>norm(t)===norm(s))&&!(k==='mas'&&(PROF.no.some(t=>norm(t)===norm(s))||(DIETX[PROF.diet]||[]).includes(norm(s))||PROF.alg.includes(norm(s))))).map(s=>`<button type="button" data-psug="${k}" data-v="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`;
   return`<div class="phead"><label class="pavw" aria-label="${PROF.photo?'Cambiar foto':'Añadir tu foto'}"><img class="pav" alt="" src="${avatarCanvas().toDataURL()}"><span class="pcam" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z" fill="none" stroke="#2B2B33" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="#2B2B33" stroke-width="1.8"/></svg></span><input type="file" accept="image/*" id="pFile" hidden></label><div class="pcol">${PROF.photo?'':PCOLS.map(c=>`<button type="button" data-pc="${c}" aria-label="Color" aria-pressed="${c===PROF.col}" style="background:${c}"></button>`).join('')}${PROF.photo?'<button type="button" class="pnophoto" id="pNoPh">Quitar foto</button>':''}</div></div>
+  <div class="acctw">${acctHTML()}</div>
   <label class="plab">Tu nombre<input class="pin" id="pName" maxlength="30" value="${esc(PROF.name)}" placeholder="¿Cómo te llamas?" autocomplete="off"></label>
   ${dietHTML()}
   <div class="plab">No me gusta<small>No te lo propondré en el menú</small></div>${chips('no',NOSUG)}
@@ -1823,6 +1840,45 @@ fontsReady.then(()=>{build();Promise.all(RECIPES.filter(r=>r.photo).map(loadPhot
       history.replaceState(null,'',location.pathname);setTimeout(()=>{openAdd({url:u,name:nm});toast('Receta recibida de '+srcOf(u))},500)}}catch(e){}
   if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}).catch(err=>{$('load').textContent='no se ha podido cargar la nevera';console.error(err)});
 }
+</script>
+<script type="module">
+/* Cuentas y guardado en Firebase. Pega aquí el firebaseConfig del proyecto de A comer. */
+const FIREBASE_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
+const on=!!(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId);
+const KEYS=['acomer-nevera-v3','acomer-papeles-v1','acomer-hist','acomer-notas','acomer-nombre','acomer-pos','acomer-fregado','acomer-tuppers','acomer-tupuse'];
+const PK='acomer-perfil',V='10.12.5',CDN=`https://www.gstatic.com/firebasejs/${V}/`;
+const ERR={'auth/invalid-email':'Ese email no parece válido.','auth/missing-password':'Falta la contraseña.','auth/weak-password':'La contraseña tiene que tener al menos 6 caracteres.','auth/email-already-in-use':'Ya hay una cuenta con ese email. Prueba a entrar.','auth/invalid-credential':'Email o contraseña incorrectos.','auth/wrong-password':'Email o contraseña incorrectos.','auth/user-not-found':'No hay ninguna cuenta con ese email.','auth/too-many-requests':'Demasiados intentos. Espera un momento.','auth/popup-closed-by-user':'Se ha cerrado la ventana de Google antes de terminar.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase.','auth/network-request-failed':'No hay conexión.'};
+const err=e=>ERR[e&&e.code]||'No se ha podido. Vuelve a intentarlo.';
+const dev=sessionStorage.getItem('acomer-dev')||(()=>{const d=Math.random().toString(36).slice(2);sessionStorage.setItem('acomer-dev',d);return d})();
+const raw=Storage.prototype.setItem;let F=null,user=null,kid=null,ready=false,pend=new Set(),timer=null,dirty=false;
+async function sdk(){if(F)return F;const[app,auth,fs]=await Promise.all([import(CDN+'firebase-app.js'),import(CDN+'firebase-auth.js'),import(CDN+'firebase-firestore.js')]);const a=app.initializeApp(FIREBASE_CONFIG);F={auth,fs,A:auth.getAuth(a),D:fs.getFirestore(a)};F.A.languageCode='es';return F}
+const setLocal=(k,v)=>{try{raw.call(localStorage,k,v)}catch(e){}};
+Storage.prototype.setItem=function(k,v){raw.call(this,k,v);if(this===localStorage&&ready&&(KEYS.includes(k)||k===PK)){pend.add(k);clearTimeout(timer);timer=setTimeout(push,1200)}};
+async function push(){if(!user||!kid)return;const{fs,D}=await sdk();const ks=[...pend];pend.clear();for(const k of ks){const v=localStorage.getItem(k);if(v==null)continue;
+  if(v.length>900000){window.toast&&toast('Hay demasiadas cosas en el recetario para guardarlas en la cuenta');continue}
+  try{if(k===PK)await fs.setDoc(fs.doc(D,'users',user.uid),{perfil:v},{merge:true});else await fs.setDoc(fs.doc(D,'kitchens',kid,'state',k),{v,t:Date.now(),by:dev})}catch(e){console.warn('sync',k,e)}}}
+function reloadSoon(){dirty=true;const tryR=()=>{const pp=document.getElementById('pp'),pl=document.getElementById('pl');if((pp&&!pp.hidden)||(pl&&!pl.hidden)){setTimeout(tryR,1500);return}sessionStorage.setItem('acomer-synced','1');location.reload()};tryR()}
+async function start(u){user=u;const{fs,D}=await sdk();const uref=fs.doc(D,'users',u.uid);let us=await fs.getDoc(uref);let d=us.exists()?us.data():{};
+  if(!d.kitchen){const kref=fs.doc(fs.collection(D,'kitchens'));await fs.setDoc(kref,{owner:u.uid,members:[u.uid],created:Date.now()});kid=kref.id;await fs.setDoc(uref,{kitchen:kid,email:u.email||'',name:u.displayName||''},{merge:true});
+    for(const k of KEYS){const v=localStorage.getItem(k);if(v!=null&&v.length<900000)await fs.setDoc(fs.doc(D,'kitchens',kid,'state',k),{v,t:Date.now(),by:dev})}
+    const p=localStorage.getItem(PK);if(p)await fs.setDoc(uref,{perfil:p},{merge:true})}
+  else kid=d.kitchen;
+  let changed=false;if(d.perfil&&d.perfil!==localStorage.getItem(PK)){setLocal(PK,d.perfil);changed=true}
+  const snap=await fs.getDocs(fs.collection(D,'kitchens',kid,'state'));const have=new Set();snap.forEach(s=>{have.add(s.id);const v=s.data().v;if(typeof v==='string'&&v!==localStorage.getItem(s.id)){setLocal(s.id,v);changed=true}});
+  for(const k of KEYS)if(!have.has(k)&&localStorage.getItem(k)!=null){pend.add(k)}
+  {let p={};try{p=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}if(!p.name&&u.displayName){p.name=u.displayName.split(' ')[0];setLocal(PK,JSON.stringify(p));pend.add(PK);changed=true}}
+  if(changed&&!sessionStorage.getItem('acomer-synced')){sessionStorage.setItem('acomer-synced','1');location.reload();return}
+  sessionStorage.removeItem('acomer-synced');ready=true;if(pend.size)push();
+  fs.onSnapshot(fs.collection(D,'kitchens',kid,'state'),qs=>{let ch=false;qs.docChanges().forEach(c=>{const x=c.doc.data();if(x.by===dev||typeof x.v!=='string')return;if(x.v!==localStorage.getItem(c.doc.id)){setLocal(c.doc.id,x.v);ch=true}});if(ch&&!dirty)reloadSoon()});
+  window.dispatchEvent(new Event('acomer-auth'))}
+const api={on,get user(){return user},
+  async google(){const{auth,A}=await sdk();const p=new auth.GoogleAuthProvider();try{await auth.signInWithPopup(A,p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(A,p);throw e}},
+  async signIn(email,pass){const{auth,A}=await sdk();return auth.signInWithEmailAndPassword(A,email,pass)},
+  async signUp(email,pass,name){const{auth,A}=await sdk();const r=await auth.createUserWithEmailAndPassword(A,email,pass);if(name)await auth.updateProfile(r.user,{displayName:name});return r},
+  async reset(email){const{auth,A}=await sdk();return auth.sendPasswordResetEmail(A,email)},
+  async out(){const{auth,A}=await sdk();await auth.signOut(A);user=null;kid=null;ready=false;window.dispatchEvent(new Event('acomer-auth'))},err};
+window.CLOUD=api;
+if(on)sdk().then(({auth,A})=>{auth.getRedirectResult(A).catch(()=>{});auth.onAuthStateChanged(A,u=>{if(u)start(u).catch(e=>{console.warn(e);window.toast&&toast('No he podido cargar tu cuenta')});else{user=null;window.dispatchEvent(new Event('acomer-auth'))}})}).catch(e=>console.warn('firebase',e));
 </script>
 </body>
 </html>

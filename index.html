@@ -377,6 +377,11 @@ textarea{min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border
 .shop .del{border:0;background:none;min-width:44px;min-height:44px;font:600 20px Inter,sans-serif;color:#8A8178}
 .addrow{display:flex;gap:8px;margin-top:12px}.addrow .hand{flex:1}
 #toast{position:fixed;left:50%;top:max(66px,calc(env(safe-area-inset-top) + 54px));transform:translate(-50%,-14px) rotate(-1.5deg);opacity:0;background:#FFF6A8;padding:8px 16px;font:700 22px/1.2 Caveat,cursive;box-shadow:0 6px 14px rgba(0,0,0,.16);transition:opacity .25s,transform .25s;pointer-events:none;max-width:86vw;text-align:center;z-index:5}
+#pp.pcal .rcard.paper{max-width:400px}.calnav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.calnav b{font:700 18px Fredoka,sans-serif;color:#2B2B33}.calnav button{width:44px;height:44px;border:0;border-radius:50%;background:#F3EEE6;font-size:24px;color:#2B2B33}
+.calwk,.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calwk span{font:600 12px Inter,sans-serif;color:#9A9087;padding-bottom:4px}
+.calgrid button{position:relative;aspect-ratio:1;min-height:40px;border:0;border-radius:12px;background:#fff;font:600 15px Inter,sans-serif;color:#2B2B33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.calgrid button.past{color:#BDB5AB}.calgrid button.today{box-shadow:inset 0 0 0 2px #E8434F}.calgrid button.sel{background:#2B2B33;color:#fff}.calgrid i{display:flex;gap:2px}.calgrid i b{width:5px;height:5px;border-radius:50%}
+.calday{margin-top:16px}.calev{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}.calev li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 4px 0 14px;background:#fff;border-radius:12px;font:15px/1.3 Inter,sans-serif;color:#2B2B33}.calev button{flex:none;width:40px;height:40px;border:0;background:none;font-size:20px;color:#9A9087}
+.caladd{display:flex;gap:8px;margin-top:6px}.caladd input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1.5px solid #E4DED4;border-radius:12px;font:15px Inter,sans-serif;background:#fff}.caladd .btn{width:46px;min-width:46px;padding:0;font-size:22px}
 #postal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,16,12,0);transition:background .25s;padding:24px}#postal.on{background:rgba(20,16,12,.5)}#postal img{width:min(92vw,520px);height:auto;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.4);transform:scale(.2) rotate(-14deg);opacity:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}#postal.on img{transform:scale(1) rotate(-2deg);opacity:1}
 .glist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}.glist li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:0 5px 0 18px;border-radius:999px;background:var(--gc);color:#fff;font:700 17px/1.2 Fredoka,sans-serif}.glist li.lt{color:#2B2B33}.glist button{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.28);color:inherit;font-size:20px;line-height:1}.gmore{width:100%;min-height:46px;border:1.5px dashed #C9BFB0;border-radius:999px;background:none;font:600 15px Inter,sans-serif;color:#5A524A}.gsave{width:100%;margin-top:18px}.gsave[disabled]{opacity:.4}.gsub{margin:2px 0 6px;font:15px Inter,sans-serif;color:#6B6258}
 #tour{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}#tour .tcard{pointer-events:auto;width:100%;max-width:440px;background:#FFFDF6;border-radius:24px;padding:18px 20px 16px;box-shadow:0 14px 40px rgba(0,0,0,.28);transform:translateY(120%);transition:transform .3s cubic-bezier(.3,1.2,.5,1)}#tour.on .tcard{transform:none}#tour h2{margin:6px 0 6px;font:700 24px/1.2 Fredoka,sans-serif;color:#2B2B33}#tour p{margin:0 0 6px;font:16px/1.5 Inter,sans-serif;color:#5A524A}#tour .pseg{margin-top:8px}.tdots{display:flex;gap:6px}.tdots span{width:7px;height:7px;border-radius:50%;background:#E4DED4}.tdots span.on{background:#2B2B33;width:18px;border-radius:4px}.tfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
@@ -876,6 +881,39 @@ function planArt(){const c=cv(480,560),g=c.getContext('2d');g.fillStyle='#FFF4D6
   if(G.length>5){g.fillStyle='#6B6258';g.font='600 30px Caveat, cursive';g.fillText(`y ${G.length-5} más`,240,y+30)}return c}
 function photoArt(){const c=cv(240,290),g=c.getContext('2d');g.fillStyle='#FFFFFF';g.fillRect(4,4,232,282);g.drawImage(avatarCanvas(),20,20,200,220);g.fillStyle='#2B2B33';g.font='700 34px Caveat, cursive';g.textAlign='center';g.fillText(PROF.name||'yo',120,274);return c}
 let planCut,planCard,meCut,meCard,PEN=null,XMASC=null;
+const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+let CAL={};try{CAL=JSON.parse(localStorage.getItem('acomer-cal')||'{}')||{}}catch(e){}
+const saveCal=()=>{localStorage.setItem('acomer-cal',JSON.stringify(CAL));updCalCard()};
+const ymd=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const CALC=['#E8434F','#2F6FD6','#3FA35B','#F2782E','#9B6BE0'];
+let calCut=null,calCard=null,CALM=null,CALSEL=null;
+function calArt(){const W=520,H=600,c=cv(W,H),g=c.getContext('2d'),n=new Date(),y=n.getFullYear(),m=n.getMonth(),td=n.getDate();
+  g.fillStyle='#FFFDF6';g.fill(P(p=>rr(p,6,14,W-12,H-20,14)));g.fillStyle='#E8434F';g.fill(P(p=>rr(p,6,14,W-12,96,14)));g.fillRect(6,80,W-12,30);
+  g.fillStyle='#FFFDF6';g.font='700 56px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(MESL[m],W/2,66);
+  for(let i=0;i<7;i++){const x=60+i*67;g.fillStyle='#2B2B33';g.beginPath();g.arc(x,20,8,0,7);g.fill()}
+  g.font='700 24px Inter, sans-serif';g.fillStyle='#9A9087';'LMXJVSD'.split('').forEach((l,i)=>g.fillText(l,62+i*66,140));
+  const f=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),rows=Math.ceil((f+nd)/7),ch=Math.min(76,420/rows);
+  for(let d=1;d<=nd;d++){const k=f+d-1,cx=62+(k%7)*66,cy=186+Math.floor(k/7)*ch,ev=CAL[ymd(y,m,d)]||[];
+    if(d===td){g.strokeStyle='#E8434F';g.lineWidth=4;g.beginPath();g.ellipse(cx,cy-6,27,24,-.2,0,7);g.stroke()}
+    g.fillStyle=d<td?'#BDB5AB':'#2B2B33';g.font='600 28px Inter, sans-serif';g.fillText(d,cx,cy-6);
+    ev.slice(0,3).forEach((e,i)=>{g.fillStyle=CALC[(d+i)%CALC.length];g.beginPath();g.arc(cx-12+i*12,cy+20,5,0,7);g.fill()})}
+  return c}
+function updCalCard(){if(calCard)redraw(calCut,calCard,cutout(calArt(),6))}
+function calHTML(){const{y,m}=CALM,f=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),tk=dayKey(0);let cells='';
+  for(let i=0;i<f;i++)cells+='<span></span>';
+  for(let d=1;d<=nd;d++){const k=ymd(y,m,d),ev=CAL[k]||[];cells+=`<button type="button" data-cd="${k}" class="${k===tk?'today ':''}${k===CALSEL?'sel ':''}${k<tk?'past':''}" aria-label="${d} de ${MESL[m]}${ev.length?', '+ev.length+' cosas':''}">${d}${ev.length?`<i>${ev.slice(0,3).map((_,i)=>`<b style="background:${CALC[(d+i)%CALC.length]}"></b>`).join('')}</i>`:''}</button>`}
+  const sd=CALSEL?new Date(CALSEL+'T12:00'):null,ev=CALSEL?CAL[CALSEL]||[]:[];
+  return`<div class="calnav"><button type="button" data-cm="-1" aria-label="Mes anterior">‹</button><b>${MESL[m]} ${y}</b><button type="button" data-cm="1" aria-label="Mes siguiente">›</button></div>
+  <div class="calwk">${'LMXJVSD'.split('').map(l=>`<span>${l}</span>`).join('')}</div><div class="calgrid">${cells}</div>
+  ${sd?`<div class="calday"><div class="plab">${sd.getDate()} de ${MESL[sd.getMonth()].toLowerCase()}</div>${ev.length?`<ul class="calev">${ev.map((t,i)=>`<li><span>${esc(t)}</span><button type="button" data-cx="${i}" aria-label="Quitar ${esc(t)}">×</button></li>`).join('')}</ul>`:''}
+  <form class="caladd" data-caladd><input id="calIn" type="text" placeholder="Añadir algo" autocomplete="off" aria-label="Añadir algo a este día"><button type="submit" class="btn dark" aria-label="Añadir">+</button></form></div>`:''}`}
+function renderCal(){$('ppBody').innerHTML=calHTML()}
+function openCal(){closeAll();const n=new Date();CALM={y:n.getFullYear(),m:n.getMonth()};CALSEL=dayKey(0);$('ppTitle').textContent='Calendario';$('ppDone').parentNode.hidden=true;renderCal();setView('cal');$('pp').classList.add('pprof','pcal')}
+$('ppBody').addEventListener('click',e=>{if(S.view!=='cal')return;const t=e.target;
+  const cm=t.closest('[data-cm]');if(cm){let m=CALM.m+ +cm.dataset.cm,y=CALM.y;if(m<0){m=11;y--}if(m>11){m=0;y++}CALM={y,m};CALSEL=null;renderCal();return}
+  const cd=t.closest('[data-cd]');if(cd){CALSEL=cd.dataset.cd;renderCal();return}
+  const cx=t.closest('[data-cx]');if(cx){const a=CAL[CALSEL]||[];a.splice(+cx.dataset.cx,1);if(a.length)CAL[CALSEL]=a;else delete CAL[CALSEL];saveCal();renderCal()}});
+$('ppBody').addEventListener('submit',e=>{if(S.view!=='cal')return;e.preventDefault();const v=$('calIn').value.trim();if(!v||!CALSEL)return;(CAL[CALSEL]=CAL[CALSEL]||[]).push(v);saveCal();renderCal();$('calIn').focus()});
 function openPostal(){if(!XMASC)return;const o=document.createElement('div');o.id='postal';o.innerHTML=`<img alt="Postal: ¡Felices fiestas!" src="${XMASC.toDataURL()}">`;document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));o.onclick=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),260)}}
 function penTap(){const u=PEN.userData,now=performance.now();if(u.anim)return;if(u.down){penUp();return}if(u.tap&&now-u.tap<380){clearTimeout(u.tt);u.tap=0;penFall();return}u.tap=now;u.tt=setTimeout(()=>{u.tap=0;const P2=u.pen;P2.userData.to=(P2.userData.to??P2.rotation.z)+Math.PI/4;POS.penrot=[P2.userData.to];savePos()},300)}
 function penFall(){const P=PEN,u=P.userData;u.home={parent:P.parent,pos:P.position.clone(),rot:P.rotation.clone()};u.dk=u.drag;delete u.drag;scene.attach(P);
@@ -1282,6 +1320,7 @@ const PARENT={fridge,crisper,door,fz0:fzs[0].g,fz1:fzs[1].g,bowl:bowlG,spice:spi
 
 /* ---------- construcción ---------- */
 const pickables=[];
+{const cb=CABS.find(c=>!c.low&&c.side<0&&c.n===0);if(cb){calCut=cutout(calArt(),6);calCard=card(calCut,.44);calCard.g.position.set(0,-.25,.014);calCard.g.rotation.z=.025;calCard.g.userData.front.userData={cal:1};pickables.push(calCard.g.userData.front);cb.dm.add(calCard.g);const pin=new THREE.Mesh(new THREE.SphereGeometry(.014,12,8),toon('#E8434F'));pin.position.set(0,.165,.03);pin.userData={cal:1};pickables.push(pin);cb.dm.add(pin)}}
 function stick(par,cut,h,x,y,rot,z,data){const c=card(cut,h);c.g.position.set(x,y-h/2,DZ+.012+z);c.g.rotation.z=rot;par.add(c.g);c.g.userData.front.userData=data;pickables.push(c.g.userData.front);return c}
 let listCard,listCut,menuCard,menuCut;
 let POS={};try{POS=JSON.parse(localStorage.getItem('acomer-pos')||'{}')||{}}catch(e){}
@@ -1400,6 +1439,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   if(d.plant){PLANT.userData.t=0;return}
   if(d.prof){openProfile();return}
   if(d.goals){openGoals();return}
+  if(d.cal){openCal();return}
   if(d.xmas){openPostal();return}
   if(d.pen){penTap();return}
   if(d.tup){openTup(d.tup);return}
@@ -1424,7 +1464,7 @@ let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=d
   else if(d.toast)toast(d.toast)});
 
 function setView(v){S.view=v;for(const[id,name]of[['vList','list'],['vItem','item'],['vAdd','add']])$(id).hidden=v!==name;
-  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');document.body.classList.toggle('addm',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food','prof','tup','tupadd','goals'].includes(v);if(v!=='name')$('pp').classList.remove('pmini');if(!['prof','tup','tupadd','goals'].includes(v))$('pp').classList.remove('pprof');if(v!=='goals')$('pp').classList.remove('pgoals');if(v!=='menu')$('pp').classList.remove('pmenu');$('bd').hidden=v!=='book';
+  if(v==='add'||v==='item')$('sheet').classList.toggle('mod',v==='add');document.body.classList.toggle('addm',v==='add');$('sheet').classList.toggle('on',v==='item'||v==='add');$('rc').hidden=v!=='recipe';$('pp').hidden=!['menu','shop','name','ticket','food','prof','tup','tupadd','goals','cal'].includes(v);if(v!=='name')$('pp').classList.remove('pmini');if(!['prof','tup','tupadd','goals','cal'].includes(v))$('pp').classList.remove('pprof');if(v!=='cal')$('pp').classList.remove('pcal');if(v!=='goals')$('pp').classList.remove('pgoals');if(v!=='menu')$('pp').classList.remove('pmenu');$('bd').hidden=v!=='book';
   
   $('hint').textContent=v==='none'?'toca el tirador o un cajón':v==='list'?'toca un alimento':v==='item'?'ajusta lo que tienes':v==='add'?'tu receta irá a la puerta':'tu receta en la nevera'}
 function openCab(i){const c0=CABS[i];if(!c0)return;const sink=c0.low&&c0.side>0&&c0.n<2;if(sink){const pj2=CABS.findIndex(o=>o.low&&o.side>0&&o.n===(c0.n^1));const other=CABS[pj2];if(c0.to){c0.to=0;if(!other.to){closeAll()}return}const keep=other.to;closeAll();c0.to=1;if(keep)other.to=1;c0.mid=other.mid=(c0.cx+other.cx)/2;S.cab=CABS.indexOf(c0);pantryG.visible=false;fillLow(c0);lowG.position.set(c0.mid,.1,-.1);lowG.visible=true;return}
@@ -1983,7 +2023,7 @@ fontsReady.then(()=>{build();Promise.all(RECIPES.filter(r=>r.photo).map(loadPhot
 /* Cuentas y guardado en Firebase. Pega aquí el firebaseConfig del proyecto de A comer. */
 const FIREBASE_CONFIG={apiKey:'AIzaSyBwU_HdjiE0XRJvSzJf1A4UXiweYgDwoCA',authDomain:'a-comer-32e5f.firebaseapp.com',projectId:'a-comer-32e5f',storageBucket:'a-comer-32e5f.firebasestorage.app',messagingSenderId:'277422435699',appId:'1:277422435699:web:7c8a2493e99d3d99d6e906'};
 const on=!!(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId);
-const KEYS=['acomer-nevera-v3','acomer-papeles-v1','acomer-hist','acomer-notas','acomer-nombre','acomer-pos','acomer-fregado','acomer-tuppers','acomer-tupuse','acomer-habitos'];
+const KEYS=['acomer-nevera-v3','acomer-papeles-v1','acomer-hist','acomer-notas','acomer-nombre','acomer-pos','acomer-fregado','acomer-tuppers','acomer-tupuse','acomer-habitos','acomer-cal'];
 const PK='acomer-perfil',V='10.12.5',CDN=`https://www.gstatic.com/firebasejs/${V}/`;
 const ERR={'auth/invalid-email':'Ese email no parece válido.','auth/missing-password':'Falta la contraseña.','auth/weak-password':'La contraseña tiene que tener al menos 6 caracteres.','auth/email-already-in-use':'Ya hay una cuenta con ese email. Prueba a entrar.','auth/invalid-credential':'Email o contraseña incorrectos.','auth/wrong-password':'Email o contraseña incorrectos.','auth/user-not-found':'No hay ninguna cuenta con ese email.','auth/too-many-requests':'Demasiados intentos. Espera un momento.','auth/popup-closed-by-user':'Se ha cerrado la ventana de Google antes de terminar.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase.','auth/network-request-failed':'No hay conexión.'};
 const err=e=>ERR[e&&e.code]||'No se ha podido. Vuelve a intentarlo.';

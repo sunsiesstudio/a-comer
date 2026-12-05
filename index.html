@@ -1340,7 +1340,7 @@ function stick(par,cut,h,x,y,rot,z,data){const c=card(cut,h);c.g.position.set(x,
 let listCard,listCut,menuCard,menuCut;
 let POS={};try{POS=JSON.parse(localStorage.getItem('acomer-pos')||'{}')||{}}catch(e){}
 const savePos=()=>{try{localStorage.setItem('acomer-pos',JSON.stringify(POS))}catch(e){}};
-const applyPos=(g,k)=>{const q=POS[k];if(q&&q.length>=2){if(q[2]&&typeof SURF!=='undefined'&&SURF[q[2]]){const t=SURF[q[2]]();if(g.parent!==t){g.parent&&g.parent.remove(g);t.add(g);g.position.z=DZ+.012}}g.position.x=q[0];g.position.y=q[1]}g.userData.drag=k};
+const applyPos=(g,k)=>{const q=POS[k];if(q&&q.length>=2){if(q[2]&&typeof SURF!=='undefined'&&SURF[q[2]]){const t=SURF[q[2]]();if(g.parent!==t){g.parent&&g.parent.remove(g);t.add(g);g.position.z=DZ+.012}}g.position.x=q[0];g.position.y=q[2]&&q[2]!=='door'?Math.min(q[1],.232):q[1]}g.userData.drag=k};
 let NAME='martina';try{const n=localStorage.getItem('acomer-nombre');if(n)NAME=n}catch(e){}
 const SLOTS=[['door',.8,1.0,.05],['door',.8,.68,-.06],['door',.76,.36,.04],['door',.56,.12,-.05],['fz1',-.3,.12,.04],['fz1',.02,.12,-.05],['fz1',.32,.12,.03],['door',.88,.12,.06]];
 const recObjs=new Map(),recCuts=new Map();
@@ -1380,7 +1380,7 @@ function build(){
     g.fillStyle='#2B2B33';g.beginPath();g.arc(rx-15,ry-8,5,0,7);g.arc(rx+15,ry-8,5,0,7);g.fill();g.fillStyle='#E8434F';g.beginPath();g.arc(rx,ry+18,11,0,7);g.fill();g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(rx-3,ry+14,3,0,7);g.fill();
     g.fillStyle='#C8323C';g.font='700 50px Caveat, cursive';g.textAlign='center';g.fillText('¡Felices',290,130);g.fillText('fiestas!',290,180);g.fillStyle='#2F7D4B';[[230,70],[350,230],[200,240]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,5,0,7);g.fill()});
     const G=new THREE.Group();G.position.set(.3,.13,DZ+.02);fzs[1].g.add(G);const pc=stick(G,cutout(c,8),.17,0,0,.05,-DZ-.012,{xmas:1});applyPos(G,'xmas');XMASC=c}
-  {const G=new THREE.Group();G.position.set(-.28,.15,DZ+.02);fzs[1].g.add(G);calCut=cutout(calArt(),6);calCard=stick(G,calCut,.24,0,0,.03,-DZ-.012,{cal:1});const m=card(cutout(MAGS.estrella.draw(),8),.045);m.g.position.set(0,.005,.016);m.g.userData.front.userData={cal:1};pickables.push(m.g.userData.front);G.add(m.g);applyPos(G,'cal')}
+  {const G=new THREE.Group();G.position.set(-.28,.225,DZ+.02);fzs[1].g.add(G);calCut=cutout(calArt(),6);calCard=stick(G,calCut,.22,0,0,.03,-DZ-.012,{cal:1});const m=card(cutout(MAGS.estrella.draw(),8),.045);m.g.position.set(0,.005,.016);m.g.userData.front.userData={cal:1};pickables.push(m.g.userData.front);G.add(m.g);applyPos(G,'cal')}
   placeRecipes();placeName();
   const trayC=cv(512,192),tg=trayC.getContext('2d');tg.fillStyle='#FFFFFF';tg.fill(P(p=>rr(p,4,4,504,184,26)));tg.fillStyle='#E9E6E0';
   for(let r=0;r<2;r++)for(let k=0;k<6;k++){tg.beginPath();tg.ellipse(46+k*84,52+r*88,30,26,0,0,7);tg.fill()}
@@ -1448,7 +1448,7 @@ canvas.addEventListener('pointermove',e=>{if(drag&&down){if(!drag.on&&Math.hypot
   if(pan&&down){let dx=e.clientX-pan.x;const dy=e.clientY-pan.y;if(!pan.on&&!pan.no){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx))pan.no=true;else if(Math.abs(dx)>26&&Math.abs(dx)>Math.abs(dy)*1.8){pan.on=true;pan.x=e.clientX;dx=0}}if(pan.on){S.pan=S.door?Math.max(-1.1,Math.min(.6,pan.p-dx/innerWidth*1.3)):Math.max(-.72,Math.min(.72,pan.p-dx/innerWidth*1.6))}}
   if(e.pointerType==='mouse'||down){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;lastMove=performance.now()}
   if(e.pointerType==='mouse')canvas.classList.toggle('hot',!!pick(e.clientX,e.clientY))});
-let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=drag.g.position.y,sn=y>=FR0?'door':y>=BASE+.31?'fz1':'fz0',tgt=SURF[sn]();drag.g.scale.setScalar(1);tgt.attach(drag.g);drag.g.position.z=DZ+.012+(++zcnt%40)*.0022;POS[drag.g.userData.drag]=[+drag.g.position.x.toFixed(4),+drag.g.position.y.toFixed(4),sn];savePos();drag=null;down=null;return}drag=null;if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(e.target!==canvas||moved>10)return;
+let zcnt=0;addEventListener('pointerup',e=>{pan=null;if(drag&&drag.on){const y=drag.g.position.y,sn=y>=FR0?'door':y>=BASE+.31?'fz1':'fz0',tgt=SURF[sn]();drag.g.scale.setScalar(1);tgt.attach(drag.g);drag.g.position.z=DZ+.012+(++zcnt%40)*.0022;if(sn!=='door'&&drag.g.position.y>.232)drag.g.position.y=.232;POS[drag.g.userData.drag]=[+drag.g.position.x.toFixed(4),+drag.g.position.y.toFixed(4),sn];savePos();drag=null;down=null;return}drag=null;if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(e.target!==canvas||moved>10)return;
   const d=pick(e.clientX,e.clientY);if(!d){if(S.clockZ)S.clockZ=0;return}
   if(S.clockZ&&!d.clock){S.clockZ=0;return}
   if(d.floor){closeAll();return}
